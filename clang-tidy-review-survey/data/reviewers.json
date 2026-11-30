@@ -1,0 +1,788 @@
+{
+ "threshold": "regular = not bot AND ((comments>=8 AND distinct PRs>=4) OR approvals>=3); comments = inline review comments + issue comments (review summary objects counted separately in 'reviews'); PR author's own activity on own PR excluded",
+ "reviewers": [
+  {
+   "login": "vbvictor",
+   "regular": true,
+   "comments": 1032,
+   "reviews": 360,
+   "approvals": 42,
+   "prs": 89,
+   "is_bot": false
+  },
+  {
+   "login": "PiotrZSL",
+   "regular": true,
+   "comments": 908,
+   "reviews": 323,
+   "approvals": 35,
+   "prs": 61,
+   "is_bot": false
+  },
+  {
+   "login": "EugeneZelenko",
+   "regular": true,
+   "comments": 892,
+   "reviews": 386,
+   "approvals": 6,
+   "prs": 128,
+   "is_bot": false
+  },
+  {
+   "login": "5chmidti",
+   "regular": true,
+   "comments": 488,
+   "reviews": 117,
+   "approvals": 21,
+   "prs": 44,
+   "is_bot": false
+  },
+  {
+   "login": "github-actions[bot]",
+   "regular": false,
+   "comments": 344,
+   "reviews": 0,
+   "approvals": 0,
+   "prs": 142,
+   "is_bot": true
+  },
+  {
+   "login": "zwuis",
+   "regular": true,
+   "comments": 250,
+   "reviews": 97,
+   "approvals": 5,
+   "prs": 46,
+   "is_bot": false
+  },
+  {
+   "login": "localspook",
+   "regular": true,
+   "comments": 240,
+   "reviews": 97,
+   "approvals": 13,
+   "prs": 35,
+   "is_bot": false
+  },
+  {
+   "login": "llvmbot",
+   "regular": false,
+   "comments": 223,
+   "reviews": 0,
+   "approvals": 0,
+   "prs": 162,
+   "is_bot": true
+  },
+  {
+   "login": "zeyi2",
+   "regular": true,
+   "comments": 195,
+   "reviews": 129,
+   "approvals": 20,
+   "prs": 41,
+   "is_bot": false
+  },
+  {
+   "login": "carlosgalvezp",
+   "regular": true,
+   "comments": 109,
+   "reviews": 60,
+   "approvals": 5,
+   "prs": 37,
+   "is_bot": false
+  },
+  {
+   "login": "HerrCai0907",
+   "regular": true,
+   "comments": 87,
+   "reviews": 72,
+   "approvals": 23,
+   "prs": 39,
+   "is_bot": false
+  },
+  {
+   "login": "unterumarmung",
+   "regular": true,
+   "comments": 71,
+   "reviews": 22,
+   "approvals": 1,
+   "prs": 9,
+   "is_bot": false
+  },
+  {
+   "login": "whisperity",
+   "regular": true,
+   "comments": 67,
+   "reviews": 14,
+   "approvals": 1,
+   "prs": 8,
+   "is_bot": false
+  },
+  {
+   "login": "isuckatcs",
+   "regular": false,
+   "comments": 65,
+   "reviews": 10,
+   "approvals": 0,
+   "prs": 2,
+   "is_bot": false
+  },
+  {
+   "login": "denzor200",
+   "regular": true,
+   "comments": 57,
+   "reviews": 32,
+   "approvals": 4,
+   "prs": 15,
+   "is_bot": false
+  },
+  {
+   "login": "firewave",
+   "regular": true,
+   "comments": 44,
+   "reviews": 14,
+   "approvals": 0,
+   "prs": 12,
+   "is_bot": false
+  },
+  {
+   "login": "NagyDonat",
+   "regular": true,
+   "comments": 43,
+   "reviews": 29,
+   "approvals": 7,
+   "prs": 10,
+   "is_bot": false
+  },
+  {
+   "login": "llvm-ci",
+   "regular": false,
+   "comments": 42,
+   "reviews": 0,
+   "approvals": 0,
+   "prs": 35,
+   "is_bot": true
+  },
+  {
+   "login": "martinboehme",
+   "regular": false,
+   "comments": 40,
+   "reviews": 7,
+   "approvals": 0,
+   "prs": 2,
+   "is_bot": false
+  },
+  {
+   "login": "felix642",
+   "regular": false,
+   "comments": 32,
+   "reviews": 19,
+   "approvals": 1,
+   "prs": 1,
+   "is_bot": false
+  },
+  {
+   "login": "nicovank",
+   "regular": true,
+   "comments": 32,
+   "reviews": 5,
+   "approvals": 1,
+   "prs": 5,
+   "is_bot": false
+  },
+  {
+   "login": "SimplyDanny",
+   "regular": true,
+   "comments": 24,
+   "reviews": 9,
+   "approvals": 3,
+   "prs": 3,
+   "is_bot": false
+  },
+  {
+   "login": "llvmorg-github-actions[bot]",
+   "regular": false,
+   "comments": 19,
+   "reviews": 0,
+   "approvals": 0,
+   "prs": 14,
+   "is_bot": true
+  },
+  {
+   "login": "njames93",
+   "regular": false,
+   "comments": 18,
+   "reviews": 6,
+   "approvals": 0,
+   "prs": 3,
+   "is_bot": false
+  },
+  {
+   "login": "vgvassilev",
+   "regular": false,
+   "comments": 14,
+   "reviews": 8,
+   "approvals": 1,
+   "prs": 2,
+   "is_bot": false
+  },
+  {
+   "login": "AaronBallman",
+   "regular": true,
+   "comments": 11,
+   "reviews": 4,
+   "approvals": 0,
+   "prs": 5,
+   "is_bot": false
+  },
+  {
+   "login": "seanm",
+   "regular": false,
+   "comments": 11,
+   "reviews": 0,
+   "approvals": 0,
+   "prs": 2,
+   "is_bot": false
+  },
+  {
+   "login": "Xazax-hun",
+   "regular": false,
+   "comments": 9,
+   "reviews": 4,
+   "approvals": 1,
+   "prs": 2,
+   "is_bot": false
+  },
+  {
+   "login": "sam-mccall",
+   "regular": false,
+   "comments": 7,
+   "reviews": 1,
+   "approvals": 0,
+   "prs": 2,
+   "is_bot": false
+  },
+  {
+   "login": "gribozavr",
+   "regular": false,
+   "comments": 7,
+   "reviews": 1,
+   "approvals": 0,
+   "prs": 1,
+   "is_bot": false
+  },
+  {
+   "login": "jvoung",
+   "regular": false,
+   "comments": 7,
+   "reviews": 2,
+   "approvals": 1,
+   "prs": 1,
+   "is_bot": false
+  },
+  {
+   "login": "mgorny",
+   "regular": false,
+   "comments": 6,
+   "reviews": 0,
+   "approvals": 0,
+   "prs": 1,
+   "is_bot": false
+  },
+  {
+   "login": "lntue",
+   "regular": false,
+   "comments": 6,
+   "reviews": 6,
+   "approvals": 0,
+   "prs": 1,
+   "is_bot": false
+  },
+  {
+   "login": "paulhdk",
+   "regular": false,
+   "comments": 5,
+   "reviews": 0,
+   "approvals": 0,
+   "prs": 1,
+   "is_bot": false
+  },
+  {
+   "login": "gamesh411",
+   "regular": false,
+   "comments": 5,
+   "reviews": 2,
+   "approvals": 2,
+   "prs": 3,
+   "is_bot": false
+  },
+  {
+   "login": "aaronpuchert",
+   "regular": false,
+   "comments": 5,
+   "reviews": 3,
+   "approvals": 0,
+   "prs": 1,
+   "is_bot": false
+  },
+  {
+   "login": "Copilot",
+   "regular": false,
+   "comments": 5,
+   "reviews": 0,
+   "approvals": 0,
+   "prs": 1,
+   "is_bot": false
+  },
+  {
+   "login": "manuel-pietsch",
+   "regular": false,
+   "comments": 4,
+   "reviews": 2,
+   "approvals": 0,
+   "prs": 2,
+   "is_bot": false
+  },
+  {
+   "login": "Vipul-Cariappa",
+   "regular": false,
+   "comments": 4,
+   "reviews": 1,
+   "approvals": 0,
+   "prs": 1,
+   "is_bot": false
+  },
+  {
+   "login": "flovent",
+   "regular": false,
+   "comments": 4,
+   "reviews": 3,
+   "approvals": 0,
+   "prs": 2,
+   "is_bot": false
+  },
+  {
+   "login": "philnik777",
+   "regular": false,
+   "comments": 3,
+   "reviews": 1,
+   "approvals": 0,
+   "prs": 2,
+   "is_bot": false
+  },
+  {
+   "login": "LegalizeAdulthood",
+   "regular": false,
+   "comments": 3,
+   "reviews": 1,
+   "approvals": 0,
+   "prs": 3,
+   "is_bot": false
+  },
+  {
+   "login": "Szelethus",
+   "regular": false,
+   "comments": 3,
+   "reviews": 2,
+   "approvals": 1,
+   "prs": 1,
+   "is_bot": false
+  },
+  {
+   "login": "kadircet",
+   "regular": false,
+   "comments": 3,
+   "reviews": 0,
+   "approvals": 0,
+   "prs": 2,
+   "is_bot": false
+  },
+  {
+   "login": "steakhal",
+   "regular": false,
+   "comments": 3,
+   "reviews": 2,
+   "approvals": 0,
+   "prs": 3,
+   "is_bot": false
+  },
+  {
+   "login": "kazutakahirata",
+   "regular": false,
+   "comments": 3,
+   "reviews": 0,
+   "approvals": 0,
+   "prs": 2,
+   "is_bot": false
+  },
+  {
+   "login": "haoNoQ",
+   "regular": false,
+   "comments": 3,
+   "reviews": 0,
+   "approvals": 0,
+   "prs": 1,
+   "is_bot": false
+  },
+  {
+   "login": "schenker",
+   "regular": false,
+   "comments": 3,
+   "reviews": 0,
+   "approvals": 0,
+   "prs": 1,
+   "is_bot": false
+  },
+  {
+   "login": "dl8sd11",
+   "regular": false,
+   "comments": 3,
+   "reviews": 2,
+   "approvals": 0,
+   "prs": 1,
+   "is_bot": false
+  },
+  {
+   "login": "bjosv",
+   "regular": false,
+   "comments": 2,
+   "reviews": 1,
+   "approvals": 0,
+   "prs": 1,
+   "is_bot": false
+  },
+  {
+   "login": "FalcoGer",
+   "regular": false,
+   "comments": 2,
+   "reviews": 2,
+   "approvals": 0,
+   "prs": 1,
+   "is_bot": false
+  },
+  {
+   "login": "ymand",
+   "regular": false,
+   "comments": 2,
+   "reviews": 0,
+   "approvals": 0,
+   "prs": 1,
+   "is_bot": false
+  },
+  {
+   "login": "HighCommander4",
+   "regular": false,
+   "comments": 2,
+   "reviews": 0,
+   "approvals": 0,
+   "prs": 1,
+   "is_bot": false
+  },
+  {
+   "login": "earnol",
+   "regular": false,
+   "comments": 2,
+   "reviews": 1,
+   "approvals": 0,
+   "prs": 2,
+   "is_bot": false
+  },
+  {
+   "login": "ziqingluo-90",
+   "regular": false,
+   "comments": 2,
+   "reviews": 2,
+   "approvals": 0,
+   "prs": 1,
+   "is_bot": false
+  },
+  {
+   "login": "Febbe",
+   "regular": false,
+   "comments": 2,
+   "reviews": 1,
+   "approvals": 0,
+   "prs": 2,
+   "is_bot": false
+  },
+  {
+   "login": "jplehr",
+   "regular": false,
+   "comments": 2,
+   "reviews": 0,
+   "approvals": 0,
+   "prs": 1,
+   "is_bot": false
+  },
+  {
+   "login": "ronlieb",
+   "regular": false,
+   "comments": 2,
+   "reviews": 0,
+   "approvals": 0,
+   "prs": 1,
+   "is_bot": false
+  },
+  {
+   "login": "Jens0mat",
+   "regular": false,
+   "comments": 2,
+   "reviews": 0,
+   "approvals": 0,
+   "prs": 1,
+   "is_bot": false
+  },
+  {
+   "login": "Spixmaster",
+   "regular": false,
+   "comments": 2,
+   "reviews": 0,
+   "approvals": 0,
+   "prs": 1,
+   "is_bot": false
+  },
+  {
+   "login": "irishrover",
+   "regular": false,
+   "comments": 2,
+   "reviews": 2,
+   "approvals": 0,
+   "prs": 1,
+   "is_bot": false
+  },
+  {
+   "login": "zhangweize9-cyber",
+   "regular": false,
+   "comments": 2,
+   "reviews": 1,
+   "approvals": 0,
+   "prs": 1,
+   "is_bot": false
+  },
+  {
+   "login": "Endilll",
+   "regular": false,
+   "comments": 1,
+   "reviews": 0,
+   "approvals": 0,
+   "prs": 1,
+   "is_bot": false
+  },
+  {
+   "login": "vkucera",
+   "regular": false,
+   "comments": 1,
+   "reviews": 0,
+   "approvals": 0,
+   "prs": 1,
+   "is_bot": false
+  },
+  {
+   "login": "dotnwat",
+   "regular": false,
+   "comments": 1,
+   "reviews": 0,
+   "approvals": 0,
+   "prs": 1,
+   "is_bot": false
+  },
+  {
+   "login": "VReichelt",
+   "regular": false,
+   "comments": 1,
+   "reviews": 0,
+   "approvals": 0,
+   "prs": 1,
+   "is_bot": false
+  },
+  {
+   "login": "cor3ntin",
+   "regular": false,
+   "comments": 1,
+   "reviews": 0,
+   "approvals": 0,
+   "prs": 1,
+   "is_bot": false
+  },
+  {
+   "login": "segeter",
+   "regular": false,
+   "comments": 1,
+   "reviews": 0,
+   "approvals": 0,
+   "prs": 1,
+   "is_bot": false
+  },
+  {
+   "login": "stephanlachnit",
+   "regular": false,
+   "comments": 1,
+   "reviews": 0,
+   "approvals": 0,
+   "prs": 1,
+   "is_bot": false
+  },
+  {
+   "login": "hia3",
+   "regular": false,
+   "comments": 1,
+   "reviews": 0,
+   "approvals": 0,
+   "prs": 1,
+   "is_bot": false
+  },
+  {
+   "login": "pkasting",
+   "regular": false,
+   "comments": 1,
+   "reviews": 0,
+   "approvals": 0,
+   "prs": 1,
+   "is_bot": false
+  },
+  {
+   "login": "maflcko",
+   "regular": false,
+   "comments": 1,
+   "reviews": 0,
+   "approvals": 0,
+   "prs": 1,
+   "is_bot": false
+  },
+  {
+   "login": "dmdlott",
+   "regular": false,
+   "comments": 1,
+   "reviews": 0,
+   "approvals": 0,
+   "prs": 1,
+   "is_bot": false
+  },
+  {
+   "login": "qinkunbao",
+   "regular": false,
+   "comments": 1,
+   "reviews": 0,
+   "approvals": 0,
+   "prs": 1,
+   "is_bot": false
+  },
+  {
+   "login": "henrickarlsson",
+   "regular": false,
+   "comments": 1,
+   "reviews": 0,
+   "approvals": 0,
+   "prs": 1,
+   "is_bot": false
+  },
+  {
+   "login": "jj-marr",
+   "regular": false,
+   "comments": 1,
+   "reviews": 0,
+   "approvals": 0,
+   "prs": 1,
+   "is_bot": false
+  },
+  {
+   "login": "ojhunt",
+   "regular": false,
+   "comments": 1,
+   "reviews": 1,
+   "approvals": 0,
+   "prs": 1,
+   "is_bot": false
+  },
+  {
+   "login": "shafik",
+   "regular": false,
+   "comments": 1,
+   "reviews": 1,
+   "approvals": 0,
+   "prs": 1,
+   "is_bot": false
+  },
+  {
+   "login": "enh-google",
+   "regular": false,
+   "comments": 1,
+   "reviews": 0,
+   "approvals": 0,
+   "prs": 1,
+   "is_bot": false
+  },
+  {
+   "login": "AssortedBits",
+   "regular": false,
+   "comments": 1,
+   "reviews": 0,
+   "approvals": 0,
+   "prs": 1,
+   "is_bot": false
+  },
+  {
+   "login": "NeKon69",
+   "regular": false,
+   "comments": 1,
+   "reviews": 0,
+   "approvals": 0,
+   "prs": 1,
+   "is_bot": false
+  },
+  {
+   "login": "void2012",
+   "regular": false,
+   "comments": 1,
+   "reviews": 0,
+   "approvals": 0,
+   "prs": 1,
+   "is_bot": false
+  },
+  {
+   "login": "anutosh491",
+   "regular": false,
+   "comments": 0,
+   "reviews": 2,
+   "approvals": 2,
+   "prs": 1,
+   "is_bot": false
+  },
+  {
+   "login": "alanzhao1",
+   "regular": false,
+   "comments": 0,
+   "reviews": 1,
+   "approvals": 1,
+   "prs": 1,
+   "is_bot": false
+  },
+  {
+   "login": "amd-eochoalo",
+   "regular": false,
+   "comments": 0,
+   "reviews": 1,
+   "approvals": 1,
+   "prs": 1,
+   "is_bot": false
+  },
+  {
+   "login": "copilot-pull-request-reviewer[bot]",
+   "regular": false,
+   "comments": 0,
+   "reviews": 1,
+   "approvals": 0,
+   "prs": 1,
+   "is_bot": true
+  },
+  {
+   "login": "usx95",
+   "regular": false,
+   "comments": 0,
+   "reviews": 1,
+   "approvals": 0,
+   "prs": 1,
+   "is_bot": false
+  }
+ ]
+}

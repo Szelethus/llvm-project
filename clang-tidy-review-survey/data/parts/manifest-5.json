@@ -1,0 +1,312 @@
+[
+ {
+  "number": 66055,
+  "title": "[clang-tidy]add new check `bugprone-compare-pointer-to-member-virtual-function`",
+  "author": "HerrCai0907",
+  "state": "merged",
+  "url": "https://github.com/llvm/llvm-project/pull/66055",
+  "reviews_count": 22,
+  "review_comments_count": 23,
+  "issue_comments_count": 6
+ },
+ {
+  "number": 66583,
+  "title": "[clang-tidy] add modernize-use-std-numbers",
+  "author": "5chmidti",
+  "state": "merged",
+  "url": "https://github.com/llvm/llvm-project/pull/66583",
+  "reviews_count": 25,
+  "review_comments_count": 32,
+  "issue_comments_count": 24
+ },
+ {
+  "number": 68738,
+  "title": "[clang-tidy] Add check to diagnose coroutine-hostile RAII objects",
+  "author": "usx95",
+  "state": "merged",
+  "url": "https://github.com/llvm/llvm-project/pull/68738",
+  "reviews_count": 40,
+  "review_comments_count": 51,
+  "issue_comments_count": 3
+ },
+ {
+  "number": 73069,
+  "title": "[clang-tidy]\u00a0Added new check to detect redundant inline keyword",
+  "author": "felix642",
+  "state": "merged",
+  "url": "https://github.com/llvm/llvm-project/pull/73069",
+  "reviews_count": 31,
+  "review_comments_count": 41,
+  "issue_comments_count": 7
+ },
+ {
+  "number": 77586,
+  "title": "Add new check: do not return 0; at the end of main() in C++",
+  "author": "11happy",
+  "state": "closed-unmerged",
+  "url": "https://github.com/llvm/llvm-project/pull/77586",
+  "reviews_count": 2,
+  "review_comments_count": 4,
+  "issue_comments_count": 13
+ },
+ {
+  "number": 89497,
+  "title": "[tidy] add new check bugprone-return-const-ref-from-parameter",
+  "author": "HerrCai0907",
+  "state": "merged",
+  "url": "https://github.com/llvm/llvm-project/pull/89497",
+  "reviews_count": 13,
+  "review_comments_count": 21,
+  "issue_comments_count": 1
+ },
+ {
+  "number": 102299,
+  "title": "[clang-tidy] Create bugprone-incorrect-enable-shared-from-this check",
+  "author": "MichelleCDjunaidi",
+  "state": "merged",
+  "url": "https://github.com/llvm/llvm-project/pull/102299",
+  "reviews_count": 65,
+  "review_comments_count": 120,
+  "issue_comments_count": 39
+ },
+ {
+  "number": 113144,
+  "title": "[clang-tidy] Create a check for signed and unsigned integers comparison",
+  "author": "qt-tatiana",
+  "state": "merged",
+  "url": "https://github.com/llvm/llvm-project/pull/113144",
+  "reviews_count": 32,
+  "review_comments_count": 82,
+  "issue_comments_count": 20
+ },
+ {
+  "number": 120055,
+  "title": "[clang-tidy] Add readability-stringview-substr check",
+  "author": "hjanuschka",
+  "state": "open",
+  "url": "https://github.com/llvm/llvm-project/pull/120055",
+  "reviews_count": 10,
+  "review_comments_count": 15,
+  "issue_comments_count": 9
+ },
+ {
+  "number": 126425,
+  "title": "[clang-tidy] Add modernize-nlohmann-json-explicit-conversions check",
+  "author": "mikecrowe",
+  "state": "closed-unmerged",
+  "url": "https://github.com/llvm/llvm-project/pull/126425",
+  "reviews_count": 4,
+  "review_comments_count": 4,
+  "issue_comments_count": 8
+ },
+ {
+  "number": 131455,
+  "title": "[clang-tidy] Add new `construct-reusable-objects-once` check",
+  "author": "vbvictor",
+  "state": "open",
+  "url": "https://github.com/llvm/llvm-project/pull/131455",
+  "reviews_count": 2,
+  "review_comments_count": 1,
+  "issue_comments_count": 4
+ },
+ {
+  "number": 138282,
+  "title": "Add check 'cppcoreguidelines-use-enum-class'",
+  "author": "JungPhilipp",
+  "state": "merged",
+  "url": "https://github.com/llvm/llvm-project/pull/138282",
+  "reviews_count": 31,
+  "review_comments_count": 68,
+  "issue_comments_count": 10
+ },
+ {
+  "number": 142839,
+  "title": "[clang-tidy] Add new check `llvm-prefer-static-over-anonymous-namespace`",
+  "author": "vbvictor",
+  "state": "merged",
+  "url": "https://github.com/llvm/llvm-project/pull/142839",
+  "reviews_count": 4,
+  "review_comments_count": 3,
+  "issue_comments_count": 7
+ },
+ {
+  "number": 158151,
+  "title": "[clang-tidy] Rename 'cert-err58-cpp' to 'bugprone-throwing-static-initialization'",
+  "author": "vbvictor",
+  "state": "merged",
+  "url": "https://github.com/llvm/llvm-project/pull/158151",
+  "reviews_count": 1,
+  "review_comments_count": 0,
+  "issue_comments_count": 2
+ },
+ {
+  "number": 158462,
+  "title": "[clang-tidy] Add new check `modernize-use-structured-binding`",
+  "author": "flovent",
+  "state": "merged",
+  "url": "https://github.com/llvm/llvm-project/pull/158462",
+  "reviews_count": 91,
+  "review_comments_count": 136,
+  "issue_comments_count": 15
+ },
+ {
+  "number": 160275,
+  "title": "[clang-tidy] Rename `cert-env33-c` to `bugprone-command-processor`",
+  "author": "zeyi2",
+  "state": "merged",
+  "url": "https://github.com/llvm/llvm-project/pull/160275",
+  "reviews_count": 2,
+  "review_comments_count": 0,
+  "issue_comments_count": 2
+ },
+ {
+  "number": 162039,
+  "title": "[clang-tidy] Rename and move 'cert-oop57-cpp' to 'bugprone-raw-memory-call-on-non-trivial-type'",
+  "author": "dvbuka",
+  "state": "merged",
+  "url": "https://github.com/llvm/llvm-project/pull/162039",
+  "reviews_count": 17,
+  "review_comments_count": 23,
+  "issue_comments_count": 14
+ },
+ {
+  "number": 170986,
+  "title": "[clang-tidy] Rename 'google-build-namespaces' check to 'misc-anonymous-namespace-in-header' and keep initial as alias.",
+  "author": "ostorc",
+  "state": "open",
+  "url": "https://github.com/llvm/llvm-project/pull/170986",
+  "reviews_count": 13,
+  "review_comments_count": 19,
+  "issue_comments_count": 5
+ },
+ {
+  "number": 171058,
+  "title": "[clang-tidy] Rename `google-readability-casting` to `modernize-avoid-c-style-cast`",
+  "author": "Islam-Imad",
+  "state": "merged",
+  "url": "https://github.com/llvm/llvm-project/pull/171058",
+  "reviews_count": 16,
+  "review_comments_count": 16,
+  "issue_comments_count": 15
+ },
+ {
+  "number": 171188,
+  "title": "[clang-tidy] add abseil-unchecked-statusor-access",
+  "author": "fmayer",
+  "state": "merged",
+  "url": "https://github.com/llvm/llvm-project/pull/171188",
+  "reviews_count": 11,
+  "review_comments_count": 20,
+  "issue_comments_count": 5
+ },
+ {
+  "number": 171565,
+  "title": "[clang-tidy] Moved Multiple Inheritence check from fuchsia to misc module",
+  "author": "Bhuvan1527",
+  "state": "merged",
+  "url": "https://github.com/llvm/llvm-project/pull/171565",
+  "reviews_count": 21,
+  "review_comments_count": 25,
+  "issue_comments_count": 7
+ },
+ {
+  "number": 175429,
+  "title": "[clang-tidy] Add new check 'misc-scope-reduction'",
+  "author": "vabridgers",
+  "state": "open",
+  "url": "https://github.com/llvm/llvm-project/pull/175429",
+  "reviews_count": 55,
+  "review_comments_count": 60,
+  "issue_comments_count": 35
+ },
+ {
+  "number": 180219,
+  "title": "[clang-tidy] Add check 'bugprone-assignment-in-selection-statement'",
+  "author": "balazske",
+  "state": "merged",
+  "url": "https://github.com/llvm/llvm-project/pull/180219",
+  "reviews_count": 19,
+  "review_comments_count": 19,
+  "issue_comments_count": 15
+ },
+ {
+  "number": 180404,
+  "title": "[clang-tidy] Add redundant qualified alias check",
+  "author": "unterumarmung",
+  "state": "merged",
+  "url": "https://github.com/llvm/llvm-project/pull/180404",
+  "reviews_count": 49,
+  "review_comments_count": 73,
+  "issue_comments_count": 9
+ },
+ {
+  "number": 180868,
+  "title": "[clang-tidy] Add modernize-use-from-range-container-constructor check",
+  "author": "victorvianna",
+  "state": "closed-unmerged",
+  "url": "https://github.com/llvm/llvm-project/pull/180868",
+  "reviews_count": 3,
+  "review_comments_count": 12,
+  "issue_comments_count": 12
+ },
+ {
+  "number": 182061,
+  "title": "[clang-tidy] Add modernize-use-aggregate check",
+  "author": "hjanuschka",
+  "state": "open",
+  "url": "https://github.com/llvm/llvm-project/pull/182061",
+  "reviews_count": 6,
+  "review_comments_count": 7,
+  "issue_comments_count": 2
+ },
+ {
+  "number": 182081,
+  "title": "[clang-tidy] Add modernize-use-return-value check",
+  "author": "hjanuschka",
+  "state": "open",
+  "url": "https://github.com/llvm/llvm-project/pull/182081",
+  "reviews_count": 3,
+  "review_comments_count": 3,
+  "issue_comments_count": 4
+ },
+ {
+  "number": 189733,
+  "title": "[clang-tidy] Adds readability-redundant-const check",
+  "author": "berkaysahiin",
+  "state": "open",
+  "url": "https://github.com/llvm/llvm-project/pull/189733",
+  "reviews_count": 30,
+  "review_comments_count": 53,
+  "issue_comments_count": 8
+ },
+ {
+  "number": 190449,
+  "title": "[clang-tidy] Rename hicpp-signed-bitwise to bugprone-signed-bitwise",
+  "author": "heturing",
+  "state": "merged",
+  "url": "https://github.com/llvm/llvm-project/pull/190449",
+  "reviews_count": 11,
+  "review_comments_count": 9,
+  "issue_comments_count": 8
+ },
+ {
+  "number": 194622,
+  "title": "[clang-tidy] Migrate explicit-constructor check from google to misc and add relative aliases",
+  "author": "maochuanjun",
+  "state": "closed-unmerged",
+  "url": "https://github.com/llvm/llvm-project/pull/194622",
+  "reviews_count": 0,
+  "review_comments_count": 0,
+  "issue_comments_count": 2
+ },
+ {
+  "number": 196893,
+  "title": "[clang-tidy] Add modernize-use-static-lambda check",
+  "author": "iamaayushrivastava",
+  "state": "open",
+  "url": "https://github.com/llvm/llvm-project/pull/196893",
+  "reviews_count": 10,
+  "review_comments_count": 25,
+  "issue_comments_count": 15
+ }
+]

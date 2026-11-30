@@ -1,0 +1,250 @@
+[
+ {
+  "number": 65189,
+  "title": "[clang-tidy] The first PR our of many PRs for the \"Initialized Class Members\" check.",
+  "author": "adriannistor",
+  "state": "closed-unmerged",
+  "url": "https://github.com/llvm/llvm-project/pull/65189",
+  "createdAt": "2023-09-01T23:06:34Z"
+ },
+ {
+  "number": 69465,
+  "title": "[clang-tidy]Add new check bugprone-casting-through-void",
+  "author": "HerrCai0907",
+  "state": "merged",
+  "url": "https://github.com/llvm/llvm-project/pull/69465",
+  "createdAt": "2023-10-18T14:16:02Z"
+ },
+ {
+  "number": 70595,
+  "title": "[clang-tidy] Add readability-redundant-casting check",
+  "author": "PiotrZSL",
+  "state": "merged",
+  "url": "https://github.com/llvm/llvm-project/pull/70595",
+  "createdAt": "2023-10-29T13:48:28Z"
+ },
+ {
+  "number": 76101,
+  "title": "[clang-tidy] introduce a unused local non trival variable check",
+  "author": "rockwotj",
+  "state": "merged",
+  "url": "https://github.com/llvm/llvm-project/pull/76101",
+  "createdAt": "2023-12-20T21:17:11Z"
+ },
+ {
+  "number": 84481,
+  "title": "Add clang-tidy check readability-math-missing-parentheses",
+  "author": "11happy",
+  "state": "merged",
+  "url": "https://github.com/llvm/llvm-project/pull/84481",
+  "createdAt": "2024-03-08T13:37:39Z"
+ },
+ {
+  "number": 85572,
+  "title": "[clang-tidy] add check to suggest replacement of nested std::min or std::max with initializer lists",
+  "author": "sopyb",
+  "state": "merged",
+  "url": "https://github.com/llvm/llvm-project/pull/85572",
+  "createdAt": "2024-03-17T16:34:01Z"
+ },
+ {
+  "number": 112051,
+  "title": "[clang-tidy] Add new performance-expensive-flat-container-operation check",
+  "author": "nicovank",
+  "state": "closed-unmerged",
+  "url": "https://github.com/llvm/llvm-project/pull/112051",
+  "createdAt": "2024-10-11T21:45:53Z"
+ },
+ {
+  "number": 126434,
+  "title": "[clang-tidy] add new check: modernize-use-scoped-lock",
+  "author": "vbvictor",
+  "state": "merged",
+  "url": "https://github.com/llvm/llvm-project/pull/126434",
+  "createdAt": "2025-02-09T19:58:33Z"
+ },
+ {
+  "number": 130421,
+  "title": "[clang-tidy] Added bugprone-unsequenced-global-accesses check",
+  "author": "ConcreteCactus",
+  "state": "closed-unmerged",
+  "url": "https://github.com/llvm/llvm-project/pull/130421",
+  "createdAt": "2025-03-08T15:43:11Z"
+ },
+ {
+  "number": 146553,
+  "title": "[clang-tidy] add modernize-use-constexpr check",
+  "author": "5chmidti",
+  "state": "closed-unmerged",
+  "url": "https://github.com/llvm/llvm-project/pull/146553",
+  "createdAt": "2025-07-01T15:45:09Z"
+ },
+ {
+  "number": 146970,
+  "title": "[clang-tidy] Add portability-avoid-platform-specific-fundamental-types",
+  "author": "jj-marr",
+  "state": "open",
+  "url": "https://github.com/llvm/llvm-project/pull/146970",
+  "createdAt": "2025-07-03T23:00:19Z"
+ },
+ {
+  "number": 147809,
+  "title": "Add clang tidy check performance constexpr non static in scope",
+  "author": "Spaarsh",
+  "state": "open",
+  "url": "https://github.com/llvm/llvm-project/pull/147809",
+  "createdAt": "2025-07-09T19:32:53Z"
+ },
+ {
+  "number": 157213,
+  "title": "Add bugprone-loop-variable-copied-then-modified clang-tidy check.",
+  "author": "flowerhack",
+  "state": "open",
+  "url": "https://github.com/llvm/llvm-project/pull/157213",
+  "createdAt": "2025-09-06T00:41:32Z"
+ },
+ {
+  "number": 158747,
+  "title": "Bugprone-default-lambda-capture",
+  "author": "jjmarr-amd",
+  "state": "closed-unmerged",
+  "url": "https://github.com/llvm/llvm-project/pull/158747",
+  "createdAt": "2025-09-15T22:06:12Z"
+ },
+ {
+  "number": 159813,
+  "title": "[clang-tidy] Rename 'cert-err52-cpp' to 'modernize-avoid-setjmp-longjmp'",
+  "author": "zeyi2",
+  "state": "merged",
+  "url": "https://github.com/llvm/llvm-project/pull/159813",
+  "createdAt": "2025-09-19T17:02:24Z"
+ },
+ {
+  "number": 159911,
+  "title": "[clang-tidy] add readability-redundant-parentheses",
+  "author": "HerrCai0907",
+  "state": "merged",
+  "url": "https://github.com/llvm/llvm-project/pull/159911",
+  "createdAt": "2025-09-20T08:19:09Z"
+ },
+ {
+  "number": 161023,
+  "title": "[clang-tidy] Portability Avoid Unprototyped Functions Check",
+  "author": "isuckatcs",
+  "state": "open",
+  "url": "https://github.com/llvm/llvm-project/pull/161023",
+  "createdAt": "2025-09-27T21:11:30Z"
+ },
+ {
+  "number": 165659,
+  "title": "[clang-tidy] Rename `cert-dcl58-cpp` to `bugprone-std-namespace-modification`",
+  "author": "zeyi2",
+  "state": "merged",
+  "url": "https://github.com/llvm/llvm-project/pull/165659",
+  "createdAt": "2025-10-30T06:11:43Z"
+ },
+ {
+  "number": 167143,
+  "title": "[clang-tidy] Move 'cert-msc51-cpp', 'cert-msc32-c' checks outside of 'cert' module and give a proper name",
+  "author": "luobochuanqi",
+  "state": "merged",
+  "url": "https://github.com/llvm/llvm-project/pull/167143",
+  "createdAt": "2025-11-08T14:06:31Z"
+ },
+ {
+  "number": 167689,
+  "title": "[clang-tidy] Rename `cert-msc30-c` and `cert-msc50-cpp` to `misc-predictable-rand`",
+  "author": "zeyi2",
+  "state": "merged",
+  "url": "https://github.com/llvm/llvm-project/pull/167689",
+  "createdAt": "2025-11-12T13:28:04Z"
+ },
+ {
+  "number": 171086,
+  "title": "[clang-tidy] Add modernize-use-init-statement check",
+  "author": "denzor200",
+  "state": "open",
+  "url": "https://github.com/llvm/llvm-project/pull/171086",
+  "createdAt": "2025-12-08T07:53:56Z"
+ },
+ {
+  "number": 173484,
+  "title": "[clang-tidy] Rename google-build-namespaces to misc-anonymous-namespace-in-header",
+  "author": "ThanSin02426",
+  "state": "merged",
+  "url": "https://github.com/llvm/llvm-project/pull/173484",
+  "createdAt": "2025-12-24T12:29:24Z"
+ },
+ {
+  "number": 182068,
+  "title": "[clang-tidy] Add readability-pointer-to-ref check",
+  "author": "hjanuschka",
+  "state": "open",
+  "url": "https://github.com/llvm/llvm-project/pull/182068",
+  "createdAt": "2026-02-18T17:14:08Z"
+ },
+ {
+  "number": 183384,
+  "title": "[clang-tidy] Add misc-forbid-non-virtual-base-dtor check",
+  "author": "CarvedCoder",
+  "state": "closed-unmerged",
+  "url": "https://github.com/llvm/llvm-project/pull/183384",
+  "createdAt": "2026-02-25T20:47:26Z"
+ },
+ {
+  "number": 183474,
+  "title": "[clang-tidy] Rename hicpp-exception-baseclass to bugprone-exception-baseclass",
+  "author": "IamYJLee",
+  "state": "merged",
+  "url": "https://github.com/llvm/llvm-project/pull/183474",
+  "createdAt": "2026-02-26T08:30:31Z"
+ },
+ {
+  "number": 184030,
+  "title": "[clang-tidy] Rename hicpp-no-assembler to portability-no-assembler, keep hicpp as alias",
+  "author": "akparmar004",
+  "state": "merged",
+  "url": "https://github.com/llvm/llvm-project/pull/184030",
+  "createdAt": "2026-03-01T19:22:37Z"
+ },
+ {
+  "number": 186946,
+  "title": "[clang-tidy] Rename performance-faster-string-find to performance-prefer-single-char-overloads",
+  "author": "zeyi2",
+  "state": "merged",
+  "url": "https://github.com/llvm/llvm-project/pull/186946",
+  "createdAt": "2026-03-17T03:29:57Z"
+ },
+ {
+  "number": 188474,
+  "title": "[clang-tidy] New checker: modernize-use-va-opt to replace the `, ##__VAR_ARG__` GNU extension",
+  "author": "serge-sans-paille",
+  "state": "closed-unmerged",
+  "url": "https://github.com/llvm/llvm-project/pull/188474",
+  "createdAt": "2026-03-25T12:30:17Z"
+ },
+ {
+  "number": 189274,
+  "title": "[clang-tidy] detect redundant uses of LLVM's cast, dyn_cast",
+  "author": "hnrklssn",
+  "state": "merged",
+  "url": "https://github.com/llvm/llvm-project/pull/189274",
+  "createdAt": "2026-03-29T18:35:54Z"
+ },
+ {
+  "number": 206349,
+  "title": "[clang-tidy] Add bugprone-container-bounds-check-overflow check",
+  "author": "Harald-R",
+  "state": "closed-unmerged",
+  "url": "https://github.com/llvm/llvm-project/pull/206349",
+  "createdAt": "2026-06-28T17:10:21Z"
+ },
+ {
+  "number": 206359,
+  "title": "[clang-tidy] Add 'bugprone-suspicious-fread-fwrite-return' check",
+  "author": "AZero13",
+  "state": "open",
+  "url": "https://github.com/llvm/llvm-project/pull/206359",
+  "createdAt": "2026-06-28T19:07:35Z"
+ }
+]

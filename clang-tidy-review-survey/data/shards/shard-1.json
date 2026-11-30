@@ -1,0 +1,242 @@
+[
+ {
+  "number": 67467,
+  "title": "[clang-tidy] Add bugprone-move-shared-pointer-contents check.",
+  "author": "pizzud",
+  "state": "open",
+  "url": "https://github.com/llvm/llvm-project/pull/67467",
+  "createdAt": "2023-09-26T17:48:40Z"
+ },
+ {
+  "number": 72385,
+  "title": "[clang-tidy] Add new modernize-use-starts-ends-with check",
+  "author": "nicovank",
+  "state": "merged",
+  "url": "https://github.com/llvm/llvm-project/pull/72385",
+  "createdAt": "2023-11-15T13:40:36Z"
+ },
+ {
+  "number": 74663,
+  "title": "[clang-tidy] Replace memcpy with std::copy",
+  "author": "giovannism20",
+  "state": "closed-unmerged",
+  "url": "https://github.com/llvm/llvm-project/pull/74663",
+  "createdAt": "2023-12-06T22:25:20Z"
+ },
+ {
+  "number": 76065,
+  "title": "[clang-tidy] Add readability-use-builtin-literals check",
+  "author": "BenBlaise",
+  "state": "open",
+  "url": "https://github.com/llvm/llvm-project/pull/76065",
+  "createdAt": "2023-12-20T15:31:36Z"
+ },
+ {
+  "number": 77816,
+  "title": "Add clang-tidy check to suggest replacement of conditional statement with std::min/std::max",
+  "author": "11happy",
+  "state": "merged",
+  "url": "https://github.com/llvm/llvm-project/pull/77816",
+  "createdAt": "2024-01-11T18:41:59Z"
+ },
+ {
+  "number": 82403,
+  "title": "[clang-tidy] CRTP Constructor Accessibility Check",
+  "author": "isuckatcs",
+  "state": "merged",
+  "url": "https://github.com/llvm/llvm-project/pull/82403",
+  "createdAt": "2024-02-20T18:51:07Z"
+ },
+ {
+  "number": 83716,
+  "title": "[clang-tidy] Add bugprone-suspicious-stringview-data-usage check",
+  "author": "PiotrZSL",
+  "state": "merged",
+  "url": "https://github.com/llvm/llvm-project/pull/83716",
+  "createdAt": "2024-03-03T11:10:19Z"
+ },
+ {
+  "number": 90830,
+  "title": "[clang-tidy] new check misc-use-internal-linkage",
+  "author": "HerrCai0907",
+  "state": "merged",
+  "url": "https://github.com/llvm/llvm-project/pull/90830",
+  "createdAt": "2024-05-02T07:46:13Z"
+ },
+ {
+  "number": 97764,
+  "title": "Add checks to convert std library iterator algorithms into c++20 or boost ranges",
+  "author": "njames93",
+  "state": "merged",
+  "url": "https://github.com/llvm/llvm-project/pull/97764",
+  "createdAt": "2024-07-04T20:45:37Z"
+ },
+ {
+  "number": 99917,
+  "title": "Create a new check to look for mis-use in calls that take iterators",
+  "author": "njames93",
+  "state": "open",
+  "url": "https://github.com/llvm/llvm-project/pull/99917",
+  "createdAt": "2024-07-22T19:02:24Z"
+ },
+ {
+  "number": 110099,
+  "title": "[clang-tidy] Portability Template Virtual Member Function Check",
+  "author": "isuckatcs",
+  "state": "merged",
+  "url": "https://github.com/llvm/llvm-project/pull/110099",
+  "createdAt": "2024-09-26T09:49:03Z"
+ },
+ {
+  "number": 113046,
+  "title": "[DRAFT][clang-tidy] modernize-replace-with-stdcopy",
+  "author": "kidq330",
+  "state": "closed-unmerged",
+  "url": "https://github.com/llvm/llvm-project/pull/113046",
+  "createdAt": "2024-10-19T15:09:51Z"
+ },
+ {
+  "number": 139525,
+  "title": "[clang-tidy] Add check performance-lost-std-move",
+  "author": "segoon",
+  "state": "open",
+  "url": "https://github.com/llvm/llvm-project/pull/139525",
+  "createdAt": "2025-05-12T10:08:36Z"
+ },
+ {
+  "number": 140388,
+  "title": "[clang-tidy] Add avoid-pragma-once.",
+  "author": "dl8sd11",
+  "state": "merged",
+  "url": "https://github.com/llvm/llvm-project/pull/140388",
+  "createdAt": "2025-05-17T17:49:17Z"
+ },
+ {
+  "number": 152047,
+  "title": "[clang-tidy] Add new check 'llvm-use-ranges'",
+  "author": "vbvictor",
+  "state": "merged",
+  "url": "https://github.com/llvm/llvm-project/pull/152047",
+  "createdAt": "2025-08-04T22:21:29Z"
+ },
+ {
+  "number": 152970,
+  "title": "[clang-tidy] Adds a SuspiciousCopyInRangeLoop check.",
+  "author": "flowerhack",
+  "state": "closed-unmerged",
+  "url": "https://github.com/llvm/llvm-project/pull/152970",
+  "createdAt": "2025-08-11T08:32:06Z"
+ },
+ {
+  "number": 157285,
+  "title": "[clang-tidy] Rename 'cert-err34-c' to 'bugprone-unchecked-string-to-number-conversion'",
+  "author": "vbvictor",
+  "state": "merged",
+  "url": "https://github.com/llvm/llvm-project/pull/157285",
+  "createdAt": "2025-09-06T16:36:03Z"
+ },
+ {
+  "number": 162361,
+  "title": "[clang-tidy] Add new check 'readability-inconsistent-ifelse-braces'",
+  "author": "capitan-davide",
+  "state": "merged",
+  "url": "https://github.com/llvm/llvm-project/pull/162361",
+  "createdAt": "2025-10-07T20:04:47Z"
+ },
+ {
+  "number": 162741,
+  "title": "[clang-tidy] add modernize-use-constexpr check",
+  "author": "5chmidti",
+  "state": "open",
+  "url": "https://github.com/llvm/llvm-project/pull/162741",
+  "createdAt": "2025-10-09T21:38:24Z"
+ },
+ {
+  "number": 165542,
+  "title": "[clang-tidy] Rename `cert-mem57-cpp` to `bugprone-default-operator-new-on-overaligned-type`",
+  "author": "zeyi2",
+  "state": "merged",
+  "url": "https://github.com/llvm/llvm-project/pull/165542",
+  "createdAt": "2025-10-29T11:06:23Z"
+ },
+ {
+  "number": 168406,
+  "title": "[clang-tidy] Add misc-shadowed-namespace-function check",
+  "author": "denzor200",
+  "state": "open",
+  "url": "https://github.com/llvm/llvm-project/pull/168406",
+  "createdAt": "2025-11-17T17:21:32Z"
+ },
+ {
+  "number": 176430,
+  "title": "[clang-tidy] Add check 'bugprone-unsafe-to-allow-exceptions'",
+  "author": "balazske",
+  "state": "merged",
+  "url": "https://github.com/llvm/llvm-project/pull/176430",
+  "createdAt": "2026-01-16T17:10:38Z"
+ },
+ {
+  "number": 177892,
+  "title": "[clang-tidy] Add llvm-type-switch-case-types check",
+  "author": "kuhar",
+  "state": "merged",
+  "url": "https://github.com/llvm/llvm-project/pull/177892",
+  "createdAt": "2026-01-26T03:26:43Z"
+ },
+ {
+  "number": 184009,
+  "title": "[clang-tidy] Add new check misc-use-braced-initialization",
+  "author": "vbvictor",
+  "state": "open",
+  "url": "https://github.com/llvm/llvm-project/pull/184009",
+  "createdAt": "2026-03-01T15:09:14Z"
+ },
+ {
+  "number": 185435,
+  "title": "[clang-tidy] New checker: modernize-use-std-bit to detect std::has_one_bit idiom",
+  "author": "serge-sans-paille",
+  "state": "merged",
+  "url": "https://github.com/llvm/llvm-project/pull/185435",
+  "createdAt": "2026-03-09T14:51:38Z"
+ },
+ {
+  "number": 187637,
+  "title": "[clang-tidy] Add bugprone-unsafe-api-functions-calls",
+  "author": "mkindahl",
+  "state": "open",
+  "url": "https://github.com/llvm/llvm-project/pull/187637",
+  "createdAt": "2026-03-20T06:26:02Z"
+ },
+ {
+  "number": 194620,
+  "title": "[clang-tidy] Migrate explicit-constructor check from google to misc and add relative aliases",
+  "author": "maochuanjun",
+  "state": "closed-unmerged",
+  "url": "https://github.com/llvm/llvm-project/pull/194620",
+  "createdAt": "2026-04-28T13:32:09Z"
+ },
+ {
+  "number": 207604,
+  "title": "[clang-tidy] Support C++26 placeholder bindings",
+  "author": "OmarAzizi",
+  "state": "open",
+  "url": "https://github.com/llvm/llvm-project/pull/207604",
+  "createdAt": "2026-07-05T19:07:58Z"
+ },
+ {
+  "number": 210548,
+  "title": "[clang-tidy] Add `bugprone-errno-comparison` check",
+  "author": "lucasly-ba",
+  "state": "open",
+  "url": "https://github.com/llvm/llvm-project/pull/210548",
+  "createdAt": "2026-07-18T21:22:12Z"
+ },
+ {
+  "number": 211647,
+  "title": "[clang-tidy] Add llvm-analyzer-unused-program-state-ref check",
+  "author": "steakhal",
+  "state": "closed-unmerged",
+  "url": "https://github.com/llvm/llvm-project/pull/211647",
+  "createdAt": "2026-07-23T19:16:09Z"
+ }
+]

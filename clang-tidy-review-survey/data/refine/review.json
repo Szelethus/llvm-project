@@ -1,0 +1,8 @@
+{
+  "verdict": "APPROVED",
+  "findings": [
+    "Item 14 author-as-evidence (confirmed, minor): jjmarr-amd PR #160150 comment 3608829854 is the PR author describing a dropped AI-generated option, not a reviewer comment. Optionally swap for a reviewer comment on AI artifacts. Not blocking.",
+    "Item 31 paraphrase loose (possible, minor): isuckatcs PR #82403 r1501118908 is about the docs' CRTP wording being inaccurate. 'Doc must explain why pattern is bad' compresses it. Optional rewording."
+  ],
+  "reviewDoc": "/home/kristof.umann/Documents/codechecker/.agents/tasks/clang-tidy-review-survey/refine/review.md"
+}

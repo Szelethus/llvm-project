@@ -1,0 +1,250 @@
+[
+ {
+  "number": 66055,
+  "title": "[clang-tidy]add new check `bugprone-compare-pointer-to-member-virtual-function`",
+  "author": "HerrCai0907",
+  "state": "merged",
+  "url": "https://github.com/llvm/llvm-project/pull/66055",
+  "createdAt": "2023-09-12T08:40:55Z"
+ },
+ {
+  "number": 66583,
+  "title": "[clang-tidy] add modernize-use-std-numbers",
+  "author": "5chmidti",
+  "state": "merged",
+  "url": "https://github.com/llvm/llvm-project/pull/66583",
+  "createdAt": "2023-09-16T17:56:47Z"
+ },
+ {
+  "number": 68738,
+  "title": "[clang-tidy] Add check to diagnose coroutine-hostile RAII objects",
+  "author": "usx95",
+  "state": "merged",
+  "url": "https://github.com/llvm/llvm-project/pull/68738",
+  "createdAt": "2023-10-10T20:04:16Z"
+ },
+ {
+  "number": 73069,
+  "title": "[clang-tidy]\u00a0Added new check to detect redundant inline keyword",
+  "author": "felix642",
+  "state": "merged",
+  "url": "https://github.com/llvm/llvm-project/pull/73069",
+  "createdAt": "2023-11-22T02:30:16Z"
+ },
+ {
+  "number": 77586,
+  "title": "Add new check: do not return 0; at the end of main() in C++",
+  "author": "11happy",
+  "state": "closed-unmerged",
+  "url": "https://github.com/llvm/llvm-project/pull/77586",
+  "createdAt": "2024-01-10T11:25:03Z"
+ },
+ {
+  "number": 89497,
+  "title": "[tidy] add new check bugprone-return-const-ref-from-parameter",
+  "author": "HerrCai0907",
+  "state": "merged",
+  "url": "https://github.com/llvm/llvm-project/pull/89497",
+  "createdAt": "2024-04-20T09:59:59Z"
+ },
+ {
+  "number": 102299,
+  "title": "[clang-tidy] Create bugprone-incorrect-enable-shared-from-this check",
+  "author": "MichelleCDjunaidi",
+  "state": "merged",
+  "url": "https://github.com/llvm/llvm-project/pull/102299",
+  "createdAt": "2024-08-07T10:21:38Z"
+ },
+ {
+  "number": 113144,
+  "title": "[clang-tidy] Create a check for signed and unsigned integers comparison",
+  "author": "qt-tatiana",
+  "state": "merged",
+  "url": "https://github.com/llvm/llvm-project/pull/113144",
+  "createdAt": "2024-10-21T10:15:35Z"
+ },
+ {
+  "number": 120055,
+  "title": "[clang-tidy] Add readability-stringview-substr check",
+  "author": "hjanuschka",
+  "state": "open",
+  "url": "https://github.com/llvm/llvm-project/pull/120055",
+  "createdAt": "2024-12-16T08:50:44Z"
+ },
+ {
+  "number": 126425,
+  "title": "[clang-tidy] Add modernize-nlohmann-json-explicit-conversions check",
+  "author": "mikecrowe",
+  "state": "closed-unmerged",
+  "url": "https://github.com/llvm/llvm-project/pull/126425",
+  "createdAt": "2025-02-09T18:41:24Z"
+ },
+ {
+  "number": 131455,
+  "title": "[clang-tidy] Add new `construct-reusable-objects-once` check",
+  "author": "vbvictor",
+  "state": "open",
+  "url": "https://github.com/llvm/llvm-project/pull/131455",
+  "createdAt": "2025-03-15T14:14:25Z"
+ },
+ {
+  "number": 138282,
+  "title": "Add check 'cppcoreguidelines-use-enum-class'",
+  "author": "JungPhilipp",
+  "state": "merged",
+  "url": "https://github.com/llvm/llvm-project/pull/138282",
+  "createdAt": "2025-05-02T14:17:14Z"
+ },
+ {
+  "number": 142839,
+  "title": "[clang-tidy] Add new check `llvm-prefer-static-over-anonymous-namespace`",
+  "author": "vbvictor",
+  "state": "merged",
+  "url": "https://github.com/llvm/llvm-project/pull/142839",
+  "createdAt": "2025-06-04T19:57:51Z"
+ },
+ {
+  "number": 158151,
+  "title": "[clang-tidy] Rename 'cert-err58-cpp' to 'bugprone-throwing-static-initialization'",
+  "author": "vbvictor",
+  "state": "merged",
+  "url": "https://github.com/llvm/llvm-project/pull/158151",
+  "createdAt": "2025-09-11T20:31:36Z"
+ },
+ {
+  "number": 158462,
+  "title": "[clang-tidy] Add new check `modernize-use-structured-binding`",
+  "author": "flovent",
+  "state": "merged",
+  "url": "https://github.com/llvm/llvm-project/pull/158462",
+  "createdAt": "2025-09-14T06:59:58Z"
+ },
+ {
+  "number": 160275,
+  "title": "[clang-tidy] Rename `cert-env33-c` to `bugprone-command-processor`",
+  "author": "zeyi2",
+  "state": "merged",
+  "url": "https://github.com/llvm/llvm-project/pull/160275",
+  "createdAt": "2025-09-23T11:07:46Z"
+ },
+ {
+  "number": 162039,
+  "title": "[clang-tidy] Rename and move 'cert-oop57-cpp' to 'bugprone-raw-memory-call-on-non-trivial-type'",
+  "author": "dvbuka",
+  "state": "merged",
+  "url": "https://github.com/llvm/llvm-project/pull/162039",
+  "createdAt": "2025-10-06T04:30:55Z"
+ },
+ {
+  "number": 170986,
+  "title": "[clang-tidy] Rename 'google-build-namespaces' check to 'misc-anonymous-namespace-in-header' and keep initial as alias.",
+  "author": "ostorc",
+  "state": "open",
+  "url": "https://github.com/llvm/llvm-project/pull/170986",
+  "createdAt": "2025-12-06T16:22:00Z"
+ },
+ {
+  "number": 171058,
+  "title": "[clang-tidy] Rename `google-readability-casting` to `modernize-avoid-c-style-cast`",
+  "author": "Islam-Imad",
+  "state": "merged",
+  "url": "https://github.com/llvm/llvm-project/pull/171058",
+  "createdAt": "2025-12-07T21:32:30Z"
+ },
+ {
+  "number": 171188,
+  "title": "[clang-tidy] add abseil-unchecked-statusor-access",
+  "author": "fmayer",
+  "state": "merged",
+  "url": "https://github.com/llvm/llvm-project/pull/171188",
+  "createdAt": "2025-12-08T19:24:57Z"
+ },
+ {
+  "number": 171565,
+  "title": "[clang-tidy] Moved Multiple Inheritence check from fuchsia to misc module",
+  "author": "Bhuvan1527",
+  "state": "merged",
+  "url": "https://github.com/llvm/llvm-project/pull/171565",
+  "createdAt": "2025-12-10T06:02:59Z"
+ },
+ {
+  "number": 175429,
+  "title": "[clang-tidy] Add new check 'misc-scope-reduction'",
+  "author": "vabridgers",
+  "state": "open",
+  "url": "https://github.com/llvm/llvm-project/pull/175429",
+  "createdAt": "2026-01-11T11:31:33Z"
+ },
+ {
+  "number": 180219,
+  "title": "[clang-tidy] Add check 'bugprone-assignment-in-selection-statement'",
+  "author": "balazske",
+  "state": "merged",
+  "url": "https://github.com/llvm/llvm-project/pull/180219",
+  "createdAt": "2026-02-06T15:54:57Z"
+ },
+ {
+  "number": 180404,
+  "title": "[clang-tidy] Add redundant qualified alias check",
+  "author": "unterumarmung",
+  "state": "merged",
+  "url": "https://github.com/llvm/llvm-project/pull/180404",
+  "createdAt": "2026-02-08T11:21:52Z"
+ },
+ {
+  "number": 180868,
+  "title": "[clang-tidy] Add modernize-use-from-range-container-constructor check",
+  "author": "victorvianna",
+  "state": "closed-unmerged",
+  "url": "https://github.com/llvm/llvm-project/pull/180868",
+  "createdAt": "2026-02-11T01:08:33Z"
+ },
+ {
+  "number": 182061,
+  "title": "[clang-tidy] Add modernize-use-aggregate check",
+  "author": "hjanuschka",
+  "state": "open",
+  "url": "https://github.com/llvm/llvm-project/pull/182061",
+  "createdAt": "2026-02-18T16:53:27Z"
+ },
+ {
+  "number": 182081,
+  "title": "[clang-tidy] Add modernize-use-return-value check",
+  "author": "hjanuschka",
+  "state": "open",
+  "url": "https://github.com/llvm/llvm-project/pull/182081",
+  "createdAt": "2026-02-18T18:04:06Z"
+ },
+ {
+  "number": 189733,
+  "title": "[clang-tidy] Adds readability-redundant-const check",
+  "author": "berkaysahiin",
+  "state": "open",
+  "url": "https://github.com/llvm/llvm-project/pull/189733",
+  "createdAt": "2026-03-31T19:24:50Z"
+ },
+ {
+  "number": 190449,
+  "title": "[clang-tidy] Rename hicpp-signed-bitwise to bugprone-signed-bitwise",
+  "author": "heturing",
+  "state": "merged",
+  "url": "https://github.com/llvm/llvm-project/pull/190449",
+  "createdAt": "2026-04-04T08:49:10Z"
+ },
+ {
+  "number": 194622,
+  "title": "[clang-tidy] Migrate explicit-constructor check from google to misc and add relative aliases",
+  "author": "maochuanjun",
+  "state": "closed-unmerged",
+  "url": "https://github.com/llvm/llvm-project/pull/194622",
+  "createdAt": "2026-04-28T13:34:23Z"
+ },
+ {
+  "number": 196893,
+  "title": "[clang-tidy] Add modernize-use-static-lambda check",
+  "author": "iamaayushrivastava",
+  "state": "open",
+  "url": "https://github.com/llvm/llvm-project/pull/196893",
+  "createdAt": "2026-05-11T07:25:42Z"
+ }
+]

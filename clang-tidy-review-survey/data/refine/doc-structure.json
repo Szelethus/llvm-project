@@ -1,0 +1,610 @@
+{
+ "groups": [
+  {
+   "name": "Scope and need for the check",
+   "score": 70.28,
+   "tag": "High",
+   "items": [
+    {
+     "n": 1,
+     "score": 74.8,
+     "tag": "High",
+     "title": "Confirm clang-tidy is the right tool: not a Static Analyzer check, a compiler warning, a sanitizer or clang-format territory.",
+     "urls": [
+      "https://github.com/llvm/llvm-project/pull/130421#issuecomment-2966275387",
+      "https://github.com/llvm/llvm-project/pull/206349#issuecomment-4826911303",
+      "https://github.com/llvm/llvm-project/pull/110471#issuecomment-2384122319"
+     ]
+    },
+    {
+     "n": 2,
+     "score": 74.0,
+     "tag": "High",
+     "title": "Search issues, open and closed PRs and Discourse for earlier attempts, and address why they stalled.",
+     "urls": [
+      "https://github.com/llvm/llvm-project/pull/139525#pullrequestreview-2858106146",
+      "https://github.com/llvm/llvm-project/pull/182015#issuecomment-3920751115",
+      "https://github.com/llvm/llvm-project/pull/172611#issuecomment-3664430022"
+     ]
+    },
+    {
+     "n": 3,
+     "score": 72.3,
+     "tag": "High",
+     "title": "Justify the check with a real bug, a style-guide rule or a measured benefit, and own its maintenance cost.",
+     "urls": [
+      "https://github.com/llvm/llvm-project/pull/183384#issuecomment-3980644993",
+      "https://github.com/llvm/llvm-project/pull/77586#pullrequestreview-1813078543",
+      "https://github.com/llvm/llvm-project/pull/82403#discussion_r1496389288"
+     ]
+    },
+    {
+     "n": 4,
+     "score": 69.2,
+     "tag": "High",
+     "title": "Verify that no existing check, option or in-flight PR already covers the pattern.",
+     "urls": [
+      "https://github.com/llvm/llvm-project/pull/118120#discussion_r2094524450",
+      "https://github.com/llvm/llvm-project/pull/72385#issuecomment-1812801402",
+      "https://github.com/llvm/llvm-project/pull/90830#issuecomment-2090076571"
+     ]
+    },
+    {
+     "n": 5,
+     "score": 58.5,
+     "tag": "Medium",
+     "title": "Keep checks generic: do not add checks specific to one third-party library or framework.",
+     "urls": [
+      "https://github.com/llvm/llvm-project/pull/126425#issuecomment-2647126655",
+      "https://github.com/llvm/llvm-project/pull/126425#issuecomment-2647890683",
+      "https://github.com/llvm/llvm-project/pull/145307#issuecomment-2996793184"
+     ]
+    },
+    {
+     "n": 6,
+     "score": 55.6,
+     "tag": "Medium",
+     "title": "Keep the check to one concern with a tight scope; move extra ideas into follow-up checks.",
+     "urls": [
+      "https://github.com/llvm/llvm-project/pull/131455#pullrequestreview-2687908104",
+      "https://github.com/llvm/llvm-project/pull/126425#discussion_r1949428354",
+      "https://github.com/llvm/llvm-project/pull/86129#pullrequestreview-1970097074"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "False positives and real-world validation",
+   "score": 64.956,
+   "tag": "High",
+   "items": [
+    {
+     "n": 7,
+     "score": 67.9,
+     "tag": "High",
+     "title": "Run the check on large real codebases (at least LLVM) and post counts and examples in the PR.",
+     "urls": [
+      "https://github.com/llvm/llvm-project/pull/146553#issuecomment-3064089259",
+      "https://github.com/llvm/llvm-project/pull/125420#issuecomment-2631874259",
+      "https://github.com/llvm/llvm-project/pull/72385#issuecomment-1836822778"
+     ]
+    },
+    {
+     "n": 8,
+     "score": 66.0,
+     "tag": "High",
+     "title": "Do not warn or rewrite where semantics differ; walk through tricky language cases and legitimate idioms.",
+     "urls": [
+      "https://github.com/llvm/llvm-project/pull/90043#discussion_r1579846269",
+      "https://github.com/llvm/llvm-project/pull/114244#issuecomment-2575295829",
+      "https://github.com/llvm/llvm-project/pull/77816#discussion_r1449273945"
+     ]
+    },
+    {
+     "n": 9,
+     "score": 64.0,
+     "tag": "High",
+     "title": "Prefer false negatives to false positives, avoid noisy heuristics and document the limits.",
+     "urls": [
+      "https://github.com/llvm/llvm-project/pull/160150#issuecomment-3538935410",
+      "https://github.com/llvm/llvm-project/pull/90830#discussion_r1629617441",
+      "https://github.com/llvm/llvm-project/pull/86129#discussion_r1534933655"
+     ]
+    },
+    {
+     "n": 10,
+     "score": 52.5,
+     "tag": "Medium",
+     "title": "Handle unusual layouts, typedefs, aliases, canonical types and inheritance of the target type.",
+     "urls": [
+      "https://github.com/llvm/llvm-project/pull/90830#pullrequestreview-2035200868",
+      "https://github.com/llvm/llvm-project/pull/97764#discussion_r1667001401",
+      "https://github.com/llvm/llvm-project/pull/180868#discussion_r2793478847"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Fix-its",
+   "score": 63.05999999999999,
+   "tag": "High",
+   "items": [
+    {
+     "n": 11,
+     "score": 69.1,
+     "tag": "High",
+     "title": "Make every fix-it compile and preserve behavior; if you cannot guarantee it, demote it to a note.",
+     "urls": [
+      "https://github.com/llvm/llvm-project/pull/74663#discussion_r1421373267",
+      "https://github.com/llvm/llvm-project/pull/77816#pullrequestreview-1837972014",
+      "https://github.com/llvm/llvm-project/pull/72385#discussion_r1395309407"
+     ]
+    },
+    {
+     "n": 12,
+     "score": 59.3,
+     "tag": "Medium",
+     "title": "Build fix-its from source ranges and lexer utilities, keep edits minimal and handle include insertion with IncludeInserter.",
+     "urls": [
+      "https://github.com/llvm/llvm-project/pull/74663#discussion_r1421370670",
+      "https://github.com/llvm/llvm-project/pull/157213#discussion_r2346157713",
+      "https://github.com/llvm/llvm-project/pull/72385#discussion_r1395305487"
+     ]
+    },
+    {
+     "n": 13,
+     "score": 56.7,
+     "tag": "Medium",
+     "title": "Decide on purpose whether the check offers a fix-it; if the fix is ambiguous, offer none.",
+     "urls": [
+      "https://github.com/llvm/llvm-project/pull/183384#issuecomment-3985509166",
+      "https://github.com/llvm/llvm-project/pull/146970#issuecomment-3034213726",
+      "https://github.com/llvm/llvm-project/pull/78022#discussion_r1451668758"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "AI use and reviewer burden",
+   "score": 62.56666666666666,
+   "tag": "High",
+   "items": [
+    {
+     "n": 14,
+     "score": 63.9,
+     "tag": "High",
+     "title": "Strip AI artifacts (generated comments, boilerplate, bot noise) and review all generated output yourself.",
+     "urls": [
+      "https://github.com/llvm/llvm-project/pull/203474#issuecomment-4688940740",
+      "https://github.com/llvm/llvm-project/pull/174288#pullrequestreview-3648576043",
+      "https://github.com/llvm/llvm-project/pull/160150#issuecomment-3608829854"
+     ]
+    },
+    {
+     "n": 15,
+     "score": 59.0,
+     "tag": "Medium",
+     "title": "Disclose AI assistance in the PR description or commit message, including how much was generated.",
+     "urls": [
+      "https://github.com/llvm/llvm-project/pull/181558#issuecomment-3943864960",
+      "https://github.com/llvm/llvm-project/pull/203474#discussion_r3499975163",
+      "https://github.com/llvm/llvm-project/pull/164566#issuecomment-3430963393"
+     ]
+    },
+    {
+     "n": 16,
+     "score": 58.8,
+     "tag": "Medium",
+     "title": "Be able to explain every line, write the PR description yourself, and keep the patch worth more than its review time.",
+     "urls": [
+      "https://github.com/llvm/llvm-project/pull/203474#issuecomment-4845311330",
+      "https://github.com/llvm/llvm-project/pull/191218#pullrequestreview-4086120343",
+      "https://github.com/llvm/llvm-project/pull/181558#issuecomment-4188639744"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Matcher and AST correctness",
+   "score": 61.459999999999994,
+   "tag": "Medium",
+   "items": [
+    {
+     "n": 17,
+     "score": 63.8,
+     "tag": "High",
+     "title": "Put predicates in matchers, reuse existing matchers and utilities, and never parse source text by hand.",
+     "urls": [
+      "https://github.com/llvm/llvm-project/pull/142324#discussion_r2150103593",
+      "https://github.com/llvm/llvm-project/pull/77816#discussion_r1462103210",
+      "https://github.com/llvm/llvm-project/pull/90830#discussion_r1587300506"
+     ]
+    },
+    {
+     "n": 18,
+     "score": 63.1,
+     "tag": "High",
+     "title": "Choose the traversal kind and language guards deliberately, and support C where it applies.",
+     "urls": [
+      "https://github.com/llvm/llvm-project/pull/118074#pullrequestreview-2485996089",
+      "https://github.com/llvm/llvm-project/pull/207604#issuecomment-5092767521",
+      "https://github.com/llvm/llvm-project/pull/72385#discussion_r1397227540",
+      "https://github.com/llvm/llvm-project/pull/74663#discussion_r1421365535"
+     ]
+    },
+    {
+     "n": 19,
+     "score": 61.8,
+     "tag": "Medium",
+     "title": "Handle macros, templates, system headers and implicit code explicitly, and test each.",
+     "urls": [
+      "https://github.com/llvm/llvm-project/pull/67467#issuecomment-1838775631",
+      "https://github.com/llvm/llvm-project/pull/168406#discussion_r2653650820",
+      "https://github.com/llvm/llvm-project/pull/77816#discussion_r1469110143",
+      "https://github.com/llvm/llvm-project/pull/74663#discussion_r1421369861"
+     ]
+    },
+    {
+     "n": 20,
+     "score": 56.8,
+     "tag": "Medium",
+     "title": "Keep matchers and check() cheap: narrow matchers first, early returns, no redundant conditions.",
+     "urls": [
+      "https://github.com/llvm/llvm-project/pull/139525#discussion_r2514253494",
+      "https://github.com/llvm/llvm-project/pull/121291#discussion_r1899508921",
+      "https://github.com/llvm/llvm-project/pull/72385#discussion_r1397220764"
+     ]
+    },
+    {
+     "n": 21,
+     "score": 56.1,
+     "tag": "Medium",
+     "title": "Cover all relevant AST node kinds and know matcher limits such as else-if nesting and spelled form.",
+     "urls": [
+      "https://github.com/llvm/llvm-project/pull/86448#discussion_r1612295069",
+      "https://github.com/llvm/llvm-project/pull/162361#discussion_r2467172616",
+      "https://github.com/llvm/llvm-project/pull/78022#discussion_r1451667544"
+     ]
+    },
+    {
+     "n": 22,
+     "score": 54.5,
+     "tag": "Medium",
+     "title": "Follow dataflow framework idioms: match only visited nodes and avoid expensive solver calls.",
+     "urls": [
+      "https://github.com/llvm/llvm-project/pull/84166#discussion_r1615904315",
+      "https://github.com/llvm/llvm-project/pull/84166#discussion_r1514920873"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Naming, module placement and aliases",
+   "score": 59.976,
+   "tag": "Medium",
+   "items": [
+    {
+     "n": 23,
+     "score": 63.8,
+     "tag": "High",
+     "title": "Place the check in the module that matches its purpose; new modules need an RFC.",
+     "urls": [
+      "https://github.com/llvm/llvm-project/pull/117529#pullrequestreview-2479857079",
+      "https://github.com/llvm/llvm-project/pull/72385#issuecomment-1812758452",
+      "https://github.com/llvm/llvm-project/pull/77816#discussion_r1451677555"
+     ]
+    },
+    {
+     "n": 24,
+     "score": 62.1,
+     "tag": "High",
+     "title": "Name the check precisely after the problem it detects, neither vague nor too narrow.",
+     "urls": [
+      "https://github.com/llvm/llvm-project/pull/153428#issuecomment-3197129265",
+      "https://github.com/llvm/llvm-project/pull/74663#pullrequestreview-1773628211",
+      "https://github.com/llvm/llvm-project/pull/77816#discussion_r1449268998"
+     ]
+    },
+    {
+     "n": 25,
+     "score": 57.3,
+     "tag": "Medium",
+     "title": "Create renames and moves with rename_check.py so history, links and old-name aliases stay correct.",
+     "urls": [
+      "https://github.com/llvm/llvm-project/pull/154746#issuecomment-3225443493",
+      "https://github.com/llvm/llvm-project/pull/154746#discussion_r2309268158",
+      "https://github.com/llvm/llvm-project/pull/164061#discussion_r2442510007"
+     ]
+    },
+    {
+     "n": 26,
+     "score": 50.0,
+     "tag": "Medium",
+     "title": "Add and document aliases (CERT, CppCoreGuidelines, renames) in the right place and direction.",
+     "urls": [
+      "https://github.com/llvm/llvm-project/pull/130421#issuecomment-2767171484",
+      "https://github.com/llvm/llvm-project/pull/167143#discussion_r2506958535",
+      "https://github.com/llvm/llvm-project/pull/194807#discussion_r3179564275"
+     ]
+    },
+    {
+     "n": 27,
+     "score": 38.0,
+     "tag": "Low",
+     "title": "Scaffold with add_new_check.py and verify registrations, CMake and list.rst are consistent and alphabetical.",
+     "urls": [
+      "https://github.com/llvm/llvm-project/pull/74663#discussion_r1421374586",
+      "https://github.com/llvm/llvm-project/pull/77816#discussion_r1459061209",
+      "https://github.com/llvm/llvm-project/pull/162361#discussion_r2466730524"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Options and configuration",
+   "score": 57.68000000000001,
+   "tag": "Medium",
+   "items": [
+    {
+     "n": 28,
+     "score": 64.7,
+     "tag": "High",
+     "title": "Add options only when justified, and keep them minimal.",
+     "urls": [
+      "https://github.com/llvm/llvm-project/pull/118120#discussion_r2094525369",
+      "https://github.com/llvm/llvm-project/pull/65189#pullrequestreview-1607880468",
+      "https://github.com/llvm/llvm-project/pull/77816#discussion_r1452634463"
+     ]
+    },
+    {
+     "n": 29,
+     "score": 56.3,
+     "tag": "Medium",
+     "title": "Implement options correctly: read in the constructor, write in storeOptions, initialize every field.",
+     "urls": [
+      "https://github.com/llvm/llvm-project/pull/73119#discussion_r1417567127",
+      "https://github.com/llvm/llvm-project/pull/74663#discussion_r1421366029",
+      "https://github.com/llvm/llvm-project/pull/146553#discussion_r2213942397",
+      "https://github.com/llvm/llvm-project/pull/89925#discussion_r1701799422"
+     ]
+    },
+    {
+     "n": 30,
+     "score": 33.8,
+     "tag": "Low",
+     "title": "Name options clearly with unambiguous boolean semantics and document each with type and default.",
+     "urls": [
+      "https://github.com/llvm/llvm-project/pull/85572#discussion_r1575265174",
+      "https://github.com/llvm/llvm-project/pull/139525#discussion_r2351494106",
+      "https://github.com/llvm/llvm-project/pull/121291#discussion_r1966847946"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Diagnostics and documentation",
+   "score": 54.725,
+   "tag": "Medium",
+   "items": [
+    {
+     "n": 31,
+     "score": 61.7,
+     "tag": "Medium",
+     "title": "Write docs that explain the rationale, with accurate formatted examples and limits.",
+     "urls": [
+      "https://github.com/llvm/llvm-project/pull/82403#discussion_r1501118908",
+      "https://github.com/llvm/llvm-project/pull/176430#discussion_r2705272590",
+      "https://github.com/llvm/llvm-project/pull/176430#discussion_r2705483400",
+      "https://github.com/llvm/llvm-project/pull/97764#discussion_r1666441025"
+     ]
+    },
+    {
+     "n": 32,
+     "score": 56.4,
+     "tag": "Medium",
+     "title": "Make diagnostics say what is wrong, why and how to fix it.",
+     "urls": [
+      "https://github.com/llvm/llvm-project/pull/82403#discussion_r1496412033",
+      "https://github.com/llvm/llvm-project/pull/72385#discussion_r1395307835",
+      "https://github.com/llvm/llvm-project/pull/176430#discussion_r2705256264"
+     ]
+    },
+    {
+     "n": 33,
+     "score": 54.2,
+     "tag": "Medium",
+     "title": "Anchor diagnostics at the right source range and use notes, ranges and entities.",
+     "urls": [
+      "https://github.com/llvm/llvm-project/pull/160150#discussion_r2534463235",
+      "https://github.com/llvm/llvm-project/pull/114244#discussion_r1835542701",
+      "https://github.com/llvm/llvm-project/pull/82403#discussion_r1501193155"
+     ]
+    },
+    {
+     "n": 34,
+     "score": 38.8,
+     "tag": "Low",
+     "title": "Add a correctly formatted, alphabetical release note under the right heading.",
+     "urls": [
+      "https://github.com/llvm/llvm-project/pull/157213#discussion_r2391307734",
+      "https://github.com/llvm/llvm-project/pull/118074#discussion_r1863721539",
+      "https://github.com/llvm/llvm-project/pull/72385#discussion_r1394382604",
+      "https://github.com/llvm/llvm-project/pull/118120#discussion_r2140922596"
+     ]
+    },
+    {
+     "n": 35,
+     "score": 37.9,
+     "tag": "Low",
+     "title": "Follow RST formatting and build the docs locally.",
+     "urls": [
+      "https://github.com/llvm/llvm-project/pull/130421#discussion_r2138642168",
+      "https://github.com/llvm/llvm-project/pull/198237#discussion_r3386527882",
+      "https://github.com/llvm/llvm-project/pull/77816#discussion_r1449265903"
+     ]
+    },
+    {
+     "n": 36,
+     "score": 37.3,
+     "tag": "Low",
+     "title": "Use the same first sentence in the docs, release note and header comment.",
+     "urls": [
+      "https://github.com/llvm/llvm-project/pull/118120#discussion_r2140925087",
+      "https://github.com/llvm/llvm-project/pull/102299#discussion_r1706838414",
+      "https://github.com/llvm/llvm-project/pull/77816#discussion_r1459965022"
+     ]
+    },
+    {
+     "n": 37,
+     "score": 37.1,
+     "tag": "Low",
+     "title": "Write short, lowercase diagnostics without a trailing period, consistent with sibling checks.",
+     "urls": [
+      "https://github.com/llvm/llvm-project/pull/142324#discussion_r2120889092",
+      "https://github.com/llvm/llvm-project/pull/77816#discussion_r1449278667",
+      "https://github.com/llvm/llvm-project/pull/130297#discussion_r1987864291"
+     ]
+    },
+    {
+     "n": 38,
+     "score": 30.7,
+     "tag": "Low",
+     "title": "Add the check to list.rst correctly: alphabetical, with the fix-it marker only if fixes exist.",
+     "urls": [
+      "https://github.com/llvm/llvm-project/pull/67467#discussion_r1414160049",
+      "https://github.com/llvm/llvm-project/pull/160150#discussion_r2433177725",
+      "https://github.com/llvm/llvm-project/pull/156763#discussion_r2322118260"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Tests",
+   "score": 54.56666666666666,
+   "tag": "Medium",
+   "items": [
+    {
+     "n": 39,
+     "score": 62.1,
+     "tag": "High",
+     "title": "Test every documented behavior, edge case and variant, including cases that must not warn.",
+     "urls": [
+      "https://github.com/llvm/llvm-project/pull/118120#discussion_r2178162930",
+      "https://github.com/llvm/llvm-project/pull/160150#discussion_r2417631471",
+      "https://github.com/llvm/llvm-project/pull/77816#discussion_r1449271743"
+     ]
+    },
+    {
+     "n": 40,
+     "score": 58.8,
+     "tag": "Medium",
+     "title": "Write RUN lines correctly and test every language standard the check supports.",
+     "urls": [
+      "https://github.com/llvm/llvm-project/pull/99713#discussion_r1685270275",
+      "https://github.com/llvm/llvm-project/pull/160150#discussion_r2433857916",
+      "https://github.com/llvm/llvm-project/pull/77816#discussion_r1468939293",
+      "https://github.com/llvm/llvm-project/pull/142324#discussion_r2191882728"
+     ]
+    },
+    {
+     "n": 41,
+     "score": 45.9,
+     "tag": "Medium",
+     "title": "Add negative tests and mark known gaps with TODO or FIXME comments.",
+     "urls": [
+      "https://github.com/llvm/llvm-project/pull/185435#discussion_r2909880568",
+      "https://github.com/llvm/llvm-project/pull/106061#issuecomment-2314719701",
+      "https://github.com/llvm/llvm-project/pull/156763#discussion_r2326708501"
+     ]
+    },
+    {
+     "n": 42,
+     "score": 31.7,
+     "tag": "Low",
+     "title": "Follow lit conventions, reuse shared test headers, and ship tests and docs in the same PR.",
+     "urls": [
+      "https://github.com/llvm/llvm-project/pull/176430#pullrequestreview-3765124166",
+      "https://github.com/llvm/llvm-project/pull/77816#discussion_r1452633514",
+      "https://github.com/llvm/llvm-project/pull/203474#discussion_r3401690685"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Process, PR hygiene and code style",
+   "score": 52.81454545454545,
+   "tag": "Medium",
+   "items": [
+    {
+     "n": 43,
+     "score": 63.0,
+     "tag": "High",
+     "title": "Keep the PR to one change and split follow-ups into separate PRs.",
+     "urls": [
+      "https://github.com/llvm/llvm-project/pull/146553#pullrequestreview-3030402445",
+      "https://github.com/llvm/llvm-project/pull/186946#discussion_r3007569903",
+      "https://github.com/llvm/llvm-project/pull/72385#pullrequestreview-1759713327"
+     ]
+    },
+    {
+     "n": 44,
+     "score": 38.2,
+     "tag": "Low",
+     "title": "Respond to every review comment, re-request review and ping politely.",
+     "urls": [
+      "https://github.com/llvm/llvm-project/pull/190580#issuecomment-4207872070",
+      "https://github.com/llvm/llvm-project/pull/84166#issuecomment-2133262041",
+      "https://github.com/llvm/llvm-project/pull/74663#pullrequestreview-1773628211"
+     ]
+    },
+    {
+     "n": 45,
+     "score": 36.9,
+     "tag": "Low",
+     "title": "Run clang-format and keep includes, comments and formatting clean.",
+     "urls": [
+      "https://github.com/llvm/llvm-project/pull/180868#discussion_r2793467139",
+      "https://github.com/llvm/llvm-project/pull/146553#discussion_r2213903866",
+      "https://github.com/llvm/llvm-project/pull/142324#issuecomment-2947448942",
+      "https://github.com/llvm/llvm-project/pull/89925#discussion_r1685594625"
+     ]
+    },
+    {
+     "n": 46,
+     "score": 36.7,
+     "tag": "Low",
+     "title": "Follow LLVM style: auto, const, braces, naming, ADT types and simple code.",
+     "urls": [
+      "https://github.com/llvm/llvm-project/pull/130421#discussion_r2025640436",
+      "https://github.com/llvm/llvm-project/pull/72385#discussion_r1394440572",
+      "https://github.com/llvm/llvm-project/pull/77816#discussion_r1449263251"
+     ]
+    },
+    {
+     "n": 47,
+     "score": 36.0,
+     "tag": "Low",
+     "title": "Rebase cleanly, get CI green and write an accurate PR title and description.",
+     "urls": [
+      "https://github.com/llvm/llvm-project/pull/67467#discussion_r1446474565",
+      "https://github.com/llvm/llvm-project/pull/76101#pullrequestreview-1795751279",
+      "https://github.com/llvm/llvm-project/pull/147478#issuecomment-3161195092",
+      "https://github.com/llvm/llvm-project/pull/157285#issuecomment-3262614257"
+     ]
+    },
+    {
+     "n": 48,
+     "score": 29.1,
+     "tag": "Low",
+     "title": "Self-review the diff and remove unrelated changes and leftovers before requesting review.",
+     "urls": [
+      "https://github.com/llvm/llvm-project/pull/167158#issuecomment-3508834023",
+      "https://github.com/llvm/llvm-project/pull/173484#discussion_r2645613596",
+      "https://github.com/llvm/llvm-project/pull/147478#discussion_r2249638405",
+      "https://github.com/llvm/llvm-project/pull/118120#discussion_r2140927340"
+     ]
+    }
+   ]
+  }
+ ]
+}

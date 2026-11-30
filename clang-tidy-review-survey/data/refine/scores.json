@@ -1,0 +1,3865 @@
+{
+ "method": {
+  "ranking": "By how severe reviewers found the issue, not by frequency.",
+  "ref_level_weights": {
+   "outcome": 0.3,
+   "wording": 0.3,
+   "reviewer": 0.1,
+   "review_state": 0.1
+  },
+  "cluster_level": "final = 100*(0.80*top_ref_severity + 0.15*persistence + 0.05*frequency); top_ref_severity = mean of the strongest max(3, 20%) cited comments (normalised ref-level weights above).",
+  "persistence_weights": "0.4*sat(distinct PRs,20)+0.3*sat(distinct reviewers,6)+0.3*sat(PRs with >=3 cited comments,8), sat(x,k)=1-exp(-x/k)",
+  "frequency": "sat(cited comments,150); weight 0.05 (secondary)",
+  "outcome": "closed-unmerged PR 0.6, 1.0 if comment has rejection/redesign/move-tool/duplicate language; open PR older than 1 year 0.4 (0.7 with rejection language), young open 0 (0.3); merged 0 (0.2 with rejection language)",
+  "wording": "strong (must, I'm against, needs RFC, blocking, wrong, false positive...) 1.0; medium (should, please, needs to) 0.55; neutral 0.3; weak (consider, optional, maybe) lowers it; leading 'nit' 0.05. Code blocks are ignored.",
+  "reviewer": "regular clang-tidy reviewer (reviewers.json) 1.0, others 0.4",
+  "review_state": "CHANGES_REQUESTED 1.0 (moderate weight 0.10 only), APPROVED 0.5, COMMENTED/other 0.4 so COMMENTED never reads as 'low severity' by itself",
+  "mechanical_rule": "Clusters in `mechanical_clusters` get x0.6 unless >= 35% of cited comments show strong wording or rejection outcome.",
+  "mechanical_clusters": [
+   "g-12",
+   "g-23",
+   "g-33",
+   "g-35",
+   "g-36",
+   "g-42",
+   "g-43",
+   "g-45",
+   "g-47",
+   "g-48",
+   "g-49",
+   "g-50",
+   "g-51",
+   "g-52",
+   "g-53",
+   "g-54",
+   "g-56",
+   "g-57",
+   "g-58",
+   "g-59",
+   "g-60"
+  ],
+  "tag_thresholds": {
+   "high": 62,
+   "medium": 45
+  },
+  "group_score": "0.6*max cluster score + 0.4*mean cluster score",
+  "unmatched_ref_urls": 0
+ },
+ "groups": [
+  {
+   "group": "Scope and need for the check",
+   "score": 70.3,
+   "max_cluster": 74.8,
+   "mean_cluster": 63.5,
+   "tag": "High",
+   "clusters": 9
+  },
+  {
+   "group": "False positives and real-world validation",
+   "score": 65.0,
+   "max_cluster": 67.9,
+   "mean_cluster": 60.5,
+   "tag": "High",
+   "clusters": 5
+  },
+  {
+   "group": "Fix-its",
+   "score": 63.1,
+   "max_cluster": 69.1,
+   "mean_cluster": 54.0,
+   "tag": "High",
+   "clusters": 4
+  },
+  {
+   "group": "AI use and reviewer burden",
+   "score": 62.6,
+   "max_cluster": 63.9,
+   "mean_cluster": 60.6,
+   "tag": "High",
+   "clusters": 3
+  },
+  {
+   "group": "Matcher and AST correctness",
+   "score": 61.5,
+   "max_cluster": 63.8,
+   "mean_cluster": 58.0,
+   "tag": "Medium",
+   "clusters": 8
+  },
+  {
+   "group": "Naming, module placement and aliases",
+   "score": 60.0,
+   "max_cluster": 63.8,
+   "mean_cluster": 54.2,
+   "tag": "Medium",
+   "clusters": 5
+  },
+  {
+   "group": "Options and configuration",
+   "score": 57.7,
+   "max_cluster": 64.7,
+   "mean_cluster": 47.1,
+   "tag": "Medium",
+   "clusters": 4
+  },
+  {
+   "group": "Tests",
+   "score": 54.6,
+   "max_cluster": 62.1,
+   "mean_cluster": 43.3,
+   "tag": "Medium",
+   "clusters": 6
+  },
+  {
+   "group": "Diagnostics",
+   "score": 53.5,
+   "max_cluster": 56.4,
+   "mean_cluster": 49.2,
+   "tag": "Medium",
+   "clusters": 3
+  },
+  {
+   "group": "Documentation and release notes",
+   "score": 53.5,
+   "max_cluster": 61.7,
+   "mean_cluster": 41.3,
+   "tag": "Medium",
+   "clusters": 5
+  },
+  {
+   "group": "Process and PR hygiene",
+   "score": 53.2,
+   "max_cluster": 63.0,
+   "mean_cluster": 38.5,
+   "tag": "Medium",
+   "clusters": 6
+  },
+  {
+   "group": "Code style and LLVM conventions",
+   "score": 36.7,
+   "max_cluster": 36.9,
+   "mean_cluster": 36.4,
+   "tag": "Low",
+   "clusters": 5
+  }
+ ],
+ "clusters": [
+  {
+   "id": "g-03",
+   "title": "Decide between clang-tidy, the Static Analyzer and compiler warnings; justify analyzer ports",
+   "group": "Scope and need for the check",
+   "score": 74.8,
+   "tag": "High",
+   "mechanical": false,
+   "mechanical_penalty_applied": false,
+   "signals": {
+    "refs_scored": 49,
+    "prs": 11,
+    "reviewers": 24,
+    "closed_unmerged_prs": 3,
+    "strong_share": 0.449,
+    "changes_requested_refs": 1,
+    "regular_share": 0.612,
+    "mean_wording": 0.559,
+    "mean_outcome": 0.504,
+    "top_ref_severity": 0.792,
+    "persistence": 0.666,
+    "frequency": 0.279,
+    "repeat_prs_3plus_comments": 9
+   },
+   "top_refs": [
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/130421#issuecomment-2966275387",
+     "pr": 130421,
+     "reviewer": "vbvictor",
+     "pr_state": "closed-unmerged",
+     "review_state": "COMMENTED",
+     "wording": 1.0,
+     "outcome": 1.0,
+     "regular": true,
+     "score": 0.925
+    },
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/130421#issuecomment-2967130286",
+     "pr": 130421,
+     "reviewer": "haoNoQ",
+     "pr_state": "closed-unmerged",
+     "review_state": "COMMENTED",
+     "wording": 1.0,
+     "outcome": 1.0,
+     "regular": false,
+     "score": 0.85
+    },
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/130421#issuecomment-2980910592",
+     "pr": 130421,
+     "reviewer": "ConcreteCactus",
+     "pr_state": "closed-unmerged",
+     "review_state": "COMMENTED",
+     "wording": 1.0,
+     "outcome": 1.0,
+     "regular": false,
+     "score": 0.85
+    }
+   ]
+  },
+  {
+   "id": "g-09",
+   "title": "Learn from why check PRs were closed or stalled",
+   "group": "Scope and need for the check",
+   "score": 74.0,
+   "tag": "High",
+   "mechanical": false,
+   "mechanical_penalty_applied": false,
+   "signals": {
+    "refs_scored": 78,
+    "prs": 30,
+    "reviewers": 31,
+    "closed_unmerged_prs": 25,
+    "strong_share": 0.295,
+    "changes_requested_refs": 13,
+    "regular_share": 0.59,
+    "mean_wording": 0.465,
+    "mean_outcome": 0.663,
+    "top_ref_severity": 0.74,
+    "persistence": 0.85,
+    "frequency": 0.405,
+    "repeat_prs_3plus_comments": 13
+   },
+   "top_refs": [
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/74663#discussion_r1421373267",
+     "pr": 74663,
+     "reviewer": "PiotrZSL",
+     "pr_state": "closed-unmerged",
+     "review_state": "CHANGES_REQUESTED",
+     "wording": 1.0,
+     "outcome": 0.6,
+     "regular": true,
+     "score": 0.85
+    },
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/74663#discussion_r1421374586",
+     "pr": 74663,
+     "reviewer": "PiotrZSL",
+     "pr_state": "closed-unmerged",
+     "review_state": "CHANGES_REQUESTED",
+     "wording": 1.0,
+     "outcome": 0.6,
+     "regular": true,
+     "score": 0.85
+    },
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/65189#pullrequestreview-1607880468",
+     "pr": 65189,
+     "reviewer": "PiotrZSL",
+     "pr_state": "closed-unmerged",
+     "review_state": "CHANGES_REQUESTED",
+     "wording": 0.55,
+     "outcome": 1.0,
+     "regular": true,
+     "score": 0.831
+    }
+   ]
+  },
+  {
+   "id": "g-04",
+   "title": "Justify the check: real motivation, guideline backing, genuine bug, maintenance cost",
+   "group": "Scope and need for the check",
+   "score": 72.3,
+   "tag": "High",
+   "mechanical": false,
+   "mechanical_penalty_applied": false,
+   "signals": {
+    "refs_scored": 141,
+    "prs": 41,
+    "reviewers": 41,
+    "closed_unmerged_prs": 13,
+    "strong_share": 0.17,
+    "changes_requested_refs": 6,
+    "regular_share": 0.738,
+    "mean_wording": 0.457,
+    "mean_outcome": 0.349,
+    "top_ref_severity": 0.692,
+    "persistence": 0.929,
+    "frequency": 0.609,
+    "repeat_prs_3plus_comments": 22
+   },
+   "top_refs": [
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/183384#issuecomment-3980644993",
+     "pr": 183384,
+     "reviewer": "unterumarmung",
+     "pr_state": "closed-unmerged",
+     "review_state": "COMMENTED",
+     "wording": 1.0,
+     "outcome": 1.0,
+     "regular": true,
+     "score": 0.925
+    },
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/77586#pullrequestreview-1813078543",
+     "pr": 77586,
+     "reviewer": "PiotrZSL",
+     "pr_state": "closed-unmerged",
+     "review_state": "CHANGES_REQUESTED",
+     "wording": 1.0,
+     "outcome": 0.6,
+     "regular": true,
+     "score": 0.85
+    },
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/183384#issuecomment-3985149790",
+     "pr": 183384,
+     "reviewer": "vbvictor",
+     "pr_state": "closed-unmerged",
+     "review_state": "COMMENTED",
+     "wording": 1.0,
+     "outcome": 0.6,
+     "regular": true,
+     "score": 0.775
+    }
+   ]
+  },
+  {
+   "id": "g-08",
+   "title": "Search for prior issues, PRs and discussions before starting",
+   "group": "Scope and need for the check",
+   "score": 70.5,
+   "tag": "High",
+   "mechanical": false,
+   "mechanical_penalty_applied": false,
+   "signals": {
+    "refs_scored": 48,
+    "prs": 21,
+    "reviewers": 22,
+    "closed_unmerged_prs": 5,
+    "strong_share": 0.167,
+    "changes_requested_refs": 2,
+    "regular_share": 0.625,
+    "mean_wording": 0.517,
+    "mean_outcome": 0.356,
+    "top_ref_severity": 0.728,
+    "persistence": 0.727,
+    "frequency": 0.274,
+    "repeat_prs_3plus_comments": 7
+   },
+   "top_refs": [
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/183384#issuecomment-3980644993",
+     "pr": 183384,
+     "reviewer": "unterumarmung",
+     "pr_state": "closed-unmerged",
+     "review_state": "COMMENTED",
+     "wording": 1.0,
+     "outcome": 1.0,
+     "regular": true,
+     "score": 0.925
+    },
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/183384#issuecomment-3983546785",
+     "pr": 183384,
+     "reviewer": "CarvedCoder",
+     "pr_state": "closed-unmerged",
+     "review_state": "COMMENTED",
+     "wording": 1.0,
+     "outcome": 1.0,
+     "regular": false,
+     "score": 0.85
+    },
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/206349#issuecomment-4833236486",
+     "pr": 206349,
+     "reviewer": "Harald-R",
+     "pr_state": "closed-unmerged",
+     "review_state": "COMMENTED",
+     "wording": 1.0,
+     "outcome": 1.0,
+     "regular": false,
+     "score": 0.85
+    }
+   ]
+  },
+  {
+   "id": "g-01",
+   "title": "Do not duplicate an existing or in-flight check",
+   "group": "Scope and need for the check",
+   "score": 69.2,
+   "tag": "High",
+   "mechanical": false,
+   "mechanical_penalty_applied": false,
+   "signals": {
+    "refs_scored": 79,
+    "prs": 34,
+    "reviewers": 26,
+    "closed_unmerged_prs": 6,
+    "strong_share": 0.152,
+    "changes_requested_refs": 5,
+    "regular_share": 0.785,
+    "mean_wording": 0.428,
+    "mean_outcome": 0.292,
+    "top_ref_severity": 0.685,
+    "persistence": 0.826,
+    "frequency": 0.409,
+    "repeat_prs_3plus_comments": 9
+   },
+   "top_refs": [
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/183384#issuecomment-3980644993",
+     "pr": 183384,
+     "reviewer": "unterumarmung",
+     "pr_state": "closed-unmerged",
+     "review_state": "COMMENTED",
+     "wording": 1.0,
+     "outcome": 1.0,
+     "regular": true,
+     "score": 0.925
+    },
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/118120#discussion_r2094524450",
+     "pr": 118120,
+     "reviewer": "denzor200",
+     "pr_state": "closed-unmerged",
+     "review_state": "CHANGES_REQUESTED",
+     "wording": 1.0,
+     "outcome": 0.6,
+     "regular": true,
+     "score": 0.85
+    },
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/65189#pullrequestreview-1607880468",
+     "pr": 65189,
+     "reviewer": "PiotrZSL",
+     "pr_state": "closed-unmerged",
+     "review_state": "CHANGES_REQUESTED",
+     "wording": 0.55,
+     "outcome": 1.0,
+     "regular": true,
+     "score": 0.831
+    }
+   ]
+  },
+  {
+   "id": "g-21",
+   "title": "Fix-its must compile and preserve semantics",
+   "group": "Fix-its",
+   "score": 69.1,
+   "tag": "High",
+   "mechanical": false,
+   "mechanical_penalty_applied": false,
+   "signals": {
+    "refs_scored": 168,
+    "prs": 51,
+    "reviewers": 28,
+    "closed_unmerged_prs": 7,
+    "strong_share": 0.214,
+    "changes_requested_refs": 35,
+    "regular_share": 0.839,
+    "mean_wording": 0.518,
+    "mean_outcome": 0.182,
+    "top_ref_severity": 0.643,
+    "persistence": 0.953,
+    "frequency": 0.674,
+    "repeat_prs_3plus_comments": 25
+   },
+   "top_refs": [
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/74663#discussion_r1421373267",
+     "pr": 74663,
+     "reviewer": "PiotrZSL",
+     "pr_state": "closed-unmerged",
+     "review_state": "CHANGES_REQUESTED",
+     "wording": 1.0,
+     "outcome": 0.6,
+     "regular": true,
+     "score": 0.85
+    },
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/118120#discussion_r2094524450",
+     "pr": 118120,
+     "reviewer": "denzor200",
+     "pr_state": "closed-unmerged",
+     "review_state": "CHANGES_REQUESTED",
+     "wording": 1.0,
+     "outcome": 0.6,
+     "regular": true,
+     "score": 0.85
+    },
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/118120#discussion_r2178162930",
+     "pr": 118120,
+     "reviewer": "denzor200",
+     "pr_state": "closed-unmerged",
+     "review_state": "CHANGES_REQUESTED",
+     "wording": 1.0,
+     "outcome": 0.6,
+     "regular": true,
+     "score": 0.85
+    }
+   ]
+  },
+  {
+   "id": "g-15",
+   "title": "Run the check on large real-world codebases and report results in the PR",
+   "group": "False positives and real-world validation",
+   "score": 67.9,
+   "tag": "High",
+   "mechanical": false,
+   "mechanical_penalty_applied": false,
+   "signals": {
+    "refs_scored": 150,
+    "prs": 56,
+    "reviewers": 42,
+    "closed_unmerged_prs": 5,
+    "strong_share": 0.26,
+    "changes_requested_refs": 5,
+    "regular_share": 0.58,
+    "mean_wording": 0.508,
+    "mean_outcome": 0.187,
+    "top_ref_severity": 0.63,
+    "persistence": 0.956,
+    "frequency": 0.632,
+    "repeat_prs_3plus_comments": 22
+   },
+   "top_refs": [
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/146553#issuecomment-3064089259",
+     "pr": 146553,
+     "reviewer": "5chmidti",
+     "pr_state": "closed-unmerged",
+     "review_state": "COMMENTED",
+     "wording": 1.0,
+     "outcome": 1.0,
+     "regular": true,
+     "score": 0.925
+    },
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/125420#issuecomment-2631874259",
+     "pr": 125420,
+     "reviewer": "firewave",
+     "pr_state": "closed-unmerged",
+     "review_state": "COMMENTED",
+     "wording": 1.0,
+     "outcome": 0.6,
+     "regular": true,
+     "score": 0.775
+    },
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/139525#issuecomment-3517165681",
+     "pr": 139525,
+     "reviewer": "vbvictor",
+     "pr_state": "open",
+     "review_state": "COMMENTED",
+     "wording": 1.0,
+     "outcome": 0.4,
+     "regular": true,
+     "score": 0.7
+    }
+   ]
+  },
+  {
+   "id": "g-16",
+   "title": "Do not warn when semantics differ; think through tricky language cases and legitimate idioms",
+   "group": "False positives and real-world validation",
+   "score": 66.0,
+   "tag": "High",
+   "mechanical": false,
+   "mechanical_penalty_applied": false,
+   "signals": {
+    "refs_scored": 156,
+    "prs": 34,
+    "reviewers": 36,
+    "closed_unmerged_prs": 5,
+    "strong_share": 0.154,
+    "changes_requested_refs": 28,
+    "regular_share": 0.699,
+    "mean_wording": 0.464,
+    "mean_outcome": 0.19,
+    "top_ref_severity": 0.615,
+    "persistence": 0.904,
+    "frequency": 0.647,
+    "repeat_prs_3plus_comments": 21
+   },
+   "top_refs": [
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/90043#discussion_r1579846269",
+     "pr": 90043,
+     "reviewer": "PiotrZSL",
+     "pr_state": "closed-unmerged",
+     "review_state": "CHANGES_REQUESTED",
+     "wording": 1.0,
+     "outcome": 0.6,
+     "regular": true,
+     "score": 0.85
+    },
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/114244#issuecomment-2575295829",
+     "pr": 114244,
+     "reviewer": "AaronBallman",
+     "pr_state": "open",
+     "review_state": "COMMENTED",
+     "wording": 1.0,
+     "outcome": 0.7,
+     "regular": true,
+     "score": 0.813
+    },
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/160150#issuecomment-3538935410",
+     "pr": 160150,
+     "reviewer": "denzor200",
+     "pr_state": "open",
+     "review_state": "COMMENTED",
+     "wording": 1.0,
+     "outcome": 0.7,
+     "regular": true,
+     "score": 0.813
+    }
+   ]
+  },
+  {
+   "id": "g-02",
+   "title": "Check whether a Clang warning, clang-format or other tool already covers the pattern",
+   "group": "Scope and need for the check",
+   "score": 65.9,
+   "tag": "High",
+   "mechanical": false,
+   "mechanical_penalty_applied": false,
+   "signals": {
+    "refs_scored": 42,
+    "prs": 10,
+    "reviewers": 13,
+    "closed_unmerged_prs": 4,
+    "strong_share": 0.333,
+    "changes_requested_refs": 2,
+    "regular_share": 0.69,
+    "mean_wording": 0.437,
+    "mean_outcome": 0.614,
+    "top_ref_severity": 0.696,
+    "persistence": 0.598,
+    "frequency": 0.244,
+    "repeat_prs_3plus_comments": 7
+   },
+   "top_refs": [
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/130421#discussion_r2119176598",
+     "pr": 130421,
+     "reviewer": "vbvictor",
+     "pr_state": "closed-unmerged",
+     "review_state": "COMMENTED",
+     "wording": 0.55,
+     "outcome": 1.0,
+     "regular": true,
+     "score": 0.756
+    },
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/206349#issuecomment-4826911303",
+     "pr": 206349,
+     "reviewer": "vbvictor",
+     "pr_state": "closed-unmerged",
+     "review_state": "COMMENTED",
+     "wording": 0.55,
+     "outcome": 1.0,
+     "regular": true,
+     "score": 0.756
+    },
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/161023#issuecomment-3342087669",
+     "pr": 161023,
+     "reviewer": "isuckatcs",
+     "pr_state": "open",
+     "review_state": "COMMENTED",
+     "wording": 1.0,
+     "outcome": 0.7,
+     "regular": false,
+     "score": 0.738
+    }
+   ]
+  },
+  {
+   "id": "g-32",
+   "title": "Add options only when justified; design them minimally and configurably",
+   "group": "Options and configuration",
+   "score": 64.7,
+   "tag": "High",
+   "mechanical": false,
+   "mechanical_penalty_applied": false,
+   "signals": {
+    "refs_scored": 126,
+    "prs": 44,
+    "reviewers": 23,
+    "closed_unmerged_prs": 4,
+    "strong_share": 0.087,
+    "changes_requested_refs": 20,
+    "regular_share": 0.881,
+    "mean_wording": 0.408,
+    "mean_outcome": 0.153,
+    "top_ref_severity": 0.599,
+    "persistence": 0.927,
+    "frequency": 0.568,
+    "repeat_prs_3plus_comments": 21
+   },
+   "top_refs": [
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/118120#discussion_r2094525369",
+     "pr": 118120,
+     "reviewer": "denzor200",
+     "pr_state": "closed-unmerged",
+     "review_state": "CHANGES_REQUESTED",
+     "wording": 1.0,
+     "outcome": 0.6,
+     "regular": true,
+     "score": 0.85
+    },
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/65189#pullrequestreview-1607880468",
+     "pr": 65189,
+     "reviewer": "PiotrZSL",
+     "pr_state": "closed-unmerged",
+     "review_state": "CHANGES_REQUESTED",
+     "wording": 0.55,
+     "outcome": 1.0,
+     "regular": true,
+     "score": 0.831
+    },
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/117529#pullrequestreview-2479857079",
+     "pr": 117529,
+     "reviewer": "5chmidti",
+     "pr_state": "open",
+     "review_state": "COMMENTED",
+     "wording": 1.0,
+     "outcome": 0.4,
+     "regular": true,
+     "score": 0.7
+    }
+   ]
+  },
+  {
+   "id": "g-17",
+   "title": "Prefer false negatives over false positives, avoid noisy heuristics and document limitations",
+   "group": "False positives and real-world validation",
+   "score": 64.0,
+   "tag": "High",
+   "mechanical": false,
+   "mechanical_penalty_applied": false,
+   "signals": {
+    "refs_scored": 79,
+    "prs": 23,
+    "reviewers": 26,
+    "closed_unmerged_prs": 3,
+    "strong_share": 0.266,
+    "changes_requested_refs": 7,
+    "regular_share": 0.709,
+    "mean_wording": 0.547,
+    "mean_outcome": 0.171,
+    "top_ref_severity": 0.63,
+    "persistence": 0.772,
+    "frequency": 0.409,
+    "repeat_prs_3plus_comments": 9
+   },
+   "top_refs": [
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/183384#issuecomment-3980644993",
+     "pr": 183384,
+     "reviewer": "unterumarmung",
+     "pr_state": "closed-unmerged",
+     "review_state": "COMMENTED",
+     "wording": 1.0,
+     "outcome": 1.0,
+     "regular": true,
+     "score": 0.925
+    },
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/160150#issuecomment-3538935410",
+     "pr": 160150,
+     "reviewer": "denzor200",
+     "pr_state": "open",
+     "review_state": "COMMENTED",
+     "wording": 1.0,
+     "outcome": 0.7,
+     "regular": true,
+     "score": 0.813
+    },
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/139525#discussion_r2389009291",
+     "pr": 139525,
+     "reviewer": "vbvictor",
+     "pr_state": "open",
+     "review_state": "COMMENTED",
+     "wording": 1.0,
+     "outcome": 0.4,
+     "regular": true,
+     "score": 0.7
+    }
+   ]
+  },
+  {
+   "id": "g-63",
+   "title": "Strip AI artifacts and review generated output yourself; heed bot feedback",
+   "group": "AI use and reviewer burden",
+   "score": 63.9,
+   "tag": "High",
+   "mechanical": false,
+   "mechanical_penalty_applied": false,
+   "signals": {
+    "refs_scored": 35,
+    "prs": 11,
+    "reviewers": 17,
+    "closed_unmerged_prs": 3,
+    "strong_share": 0.229,
+    "changes_requested_refs": 2,
+    "regular_share": 0.486,
+    "mean_wording": 0.47,
+    "mean_outcome": 0.369,
+    "top_ref_severity": 0.679,
+    "persistence": 0.57,
+    "frequency": 0.208,
+    "repeat_prs_3plus_comments": 4
+   },
+   "top_refs": [
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/160150#issuecomment-3538935410",
+     "pr": 160150,
+     "reviewer": "denzor200",
+     "pr_state": "open",
+     "review_state": "COMMENTED",
+     "wording": 1.0,
+     "outcome": 0.7,
+     "regular": true,
+     "score": 0.813
+    },
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/203474#issuecomment-4688940740",
+     "pr": 203474,
+     "reviewer": "zeyi2",
+     "pr_state": "closed-unmerged",
+     "review_state": "COMMENTED",
+     "wording": 1.0,
+     "outcome": 0.6,
+     "regular": true,
+     "score": 0.775
+    },
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/113046#issuecomment-2423943914",
+     "pr": 113046,
+     "reviewer": "github-actions[bot]",
+     "pr_state": "closed-unmerged",
+     "review_state": "COMMENTED",
+     "wording": 0.55,
+     "outcome": 1.0,
+     "regular": false,
+     "score": 0.681
+    }
+   ]
+  },
+  {
+   "id": "g-11",
+   "title": "Place the check in the module matching its purpose; new modules need an RFC",
+   "group": "Naming, module placement and aliases",
+   "score": 63.8,
+   "tag": "High",
+   "mechanical": false,
+   "mechanical_penalty_applied": false,
+   "signals": {
+    "refs_scored": 163,
+    "prs": 56,
+    "reviewers": 29,
+    "closed_unmerged_prs": 3,
+    "strong_share": 0.086,
+    "changes_requested_refs": 15,
+    "regular_share": 0.871,
+    "mean_wording": 0.437,
+    "mean_outcome": 0.113,
+    "top_ref_severity": 0.575,
+    "persistence": 0.966,
+    "frequency": 0.663,
+    "repeat_prs_3plus_comments": 30
+   },
+   "top_refs": [
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/77586#pullrequestreview-1813078543",
+     "pr": 77586,
+     "reviewer": "PiotrZSL",
+     "pr_state": "closed-unmerged",
+     "review_state": "CHANGES_REQUESTED",
+     "wording": 1.0,
+     "outcome": 0.6,
+     "regular": true,
+     "score": 0.85
+    },
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/117529#pullrequestreview-2479857079",
+     "pr": 117529,
+     "reviewer": "5chmidti",
+     "pr_state": "open",
+     "review_state": "COMMENTED",
+     "wording": 1.0,
+     "outcome": 0.4,
+     "regular": true,
+     "score": 0.7
+    },
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/207604#issuecomment-5092767521",
+     "pr": 207604,
+     "reviewer": "vbvictor",
+     "pr_state": "open",
+     "review_state": "COMMENTED",
+     "wording": 1.0,
+     "outcome": 0.3,
+     "regular": true,
+     "score": 0.663
+    }
+   ]
+  },
+  {
+   "id": "g-24",
+   "title": "Put predicates in matchers, simplify and merge them, avoid redundant re-checks",
+   "group": "Matcher and AST correctness",
+   "score": 63.8,
+   "tag": "High",
+   "mechanical": false,
+   "mechanical_penalty_applied": false,
+   "signals": {
+    "refs_scored": 348,
+    "prs": 61,
+    "reviewers": 27,
+    "closed_unmerged_prs": 7,
+    "strong_share": 0.052,
+    "changes_requested_refs": 47,
+    "regular_share": 0.905,
+    "mean_wording": 0.383,
+    "mean_outcome": 0.142,
+    "top_ref_severity": 0.558,
+    "persistence": 0.976,
+    "frequency": 0.902,
+    "repeat_prs_3plus_comments": 43
+   },
+   "top_refs": [
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/142324#discussion_r2150103593",
+     "pr": 142324,
+     "reviewer": "PiotrZSL",
+     "pr_state": "closed-unmerged",
+     "review_state": "APPROVED",
+     "wording": 1.0,
+     "outcome": 0.6,
+     "regular": true,
+     "score": 0.788
+    },
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/142324#discussion_r2148838907",
+     "pr": 142324,
+     "reviewer": "denzor200",
+     "pr_state": "closed-unmerged",
+     "review_state": "COMMENTED",
+     "wording": 1.0,
+     "outcome": 0.6,
+     "regular": true,
+     "score": 0.775
+    },
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/142324#discussion_r2191842976",
+     "pr": 142324,
+     "reviewer": "denzor200",
+     "pr_state": "closed-unmerged",
+     "review_state": "COMMENTED",
+     "wording": 1.0,
+     "outcome": 0.6,
+     "regular": true,
+     "score": 0.775
+    }
+   ]
+  },
+  {
+   "id": "g-28",
+   "title": "Choose traversal kind and language-version guards deliberately; support C where applicable",
+   "group": "Matcher and AST correctness",
+   "score": 63.1,
+   "tag": "High",
+   "mechanical": false,
+   "mechanical_penalty_applied": false,
+   "signals": {
+    "refs_scored": 200,
+    "prs": 69,
+    "reviewers": 30,
+    "closed_unmerged_prs": 6,
+    "strong_share": 0.07,
+    "changes_requested_refs": 29,
+    "regular_share": 0.83,
+    "mean_wording": 0.406,
+    "mean_outcome": 0.141,
+    "top_ref_severity": 0.559,
+    "persistence": 0.978,
+    "frequency": 0.736,
+    "repeat_prs_3plus_comments": 30
+   },
+   "top_refs": [
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/118074#pullrequestreview-2485996089",
+     "pr": 118074,
+     "reviewer": "5chmidti",
+     "pr_state": "open",
+     "review_state": "COMMENTED",
+     "wording": 1.0,
+     "outcome": 0.4,
+     "regular": true,
+     "score": 0.7
+    },
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/207604#issuecomment-5092767521",
+     "pr": 207604,
+     "reviewer": "vbvictor",
+     "pr_state": "open",
+     "review_state": "COMMENTED",
+     "wording": 1.0,
+     "outcome": 0.3,
+     "regular": true,
+     "score": 0.663
+    },
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/118074#issuecomment-2519524012",
+     "pr": 118074,
+     "reviewer": "hjanuschka",
+     "pr_state": "open",
+     "review_state": "COMMENTED",
+     "wording": 1.0,
+     "outcome": 0.4,
+     "regular": false,
+     "score": 0.625
+    }
+   ]
+  },
+  {
+   "id": "g-55",
+   "title": "Keep the PR to one change; split follow-ups into separate PRs",
+   "group": "Process and PR hygiene",
+   "score": 63.0,
+   "tag": "High",
+   "mechanical": false,
+   "mechanical_penalty_applied": false,
+   "signals": {
+    "refs_scored": 127,
+    "prs": 47,
+    "reviewers": 36,
+    "closed_unmerged_prs": 5,
+    "strong_share": 0.094,
+    "changes_requested_refs": 8,
+    "regular_share": 0.654,
+    "mean_wording": 0.437,
+    "mean_outcome": 0.16,
+    "top_ref_severity": 0.578,
+    "persistence": 0.929,
+    "frequency": 0.571,
+    "repeat_prs_3plus_comments": 18
+   },
+   "top_refs": [
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/146553#pullrequestreview-3030402445",
+     "pr": 146553,
+     "reviewer": "vbvictor",
+     "pr_state": "closed-unmerged",
+     "review_state": "COMMENTED",
+     "wording": 1.0,
+     "outcome": 0.6,
+     "regular": true,
+     "score": 0.775
+    },
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/146553#issuecomment-3092396966",
+     "pr": 146553,
+     "reviewer": "5chmidti",
+     "pr_state": "closed-unmerged",
+     "review_state": "COMMENTED",
+     "wording": 1.0,
+     "outcome": 0.6,
+     "regular": true,
+     "score": 0.775
+    },
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/172611#issuecomment-3675116704",
+     "pr": 172611,
+     "reviewer": "zeyi2",
+     "pr_state": "closed-unmerged",
+     "review_state": "COMMENTED",
+     "wording": 0.55,
+     "outcome": 1.0,
+     "regular": true,
+     "score": 0.756
+    }
+   ]
+  },
+  {
+   "id": "g-10",
+   "title": "Name the check precisely after the problem it detects",
+   "group": "Naming, module placement and aliases",
+   "score": 62.1,
+   "tag": "High",
+   "mechanical": false,
+   "mechanical_penalty_applied": false,
+   "signals": {
+    "refs_scored": 101,
+    "prs": 32,
+    "reviewers": 21,
+    "closed_unmerged_prs": 7,
+    "strong_share": 0.05,
+    "changes_requested_refs": 11,
+    "regular_share": 0.901,
+    "mean_wording": 0.418,
+    "mean_outcome": 0.165,
+    "top_ref_severity": 0.58,
+    "persistence": 0.879,
+    "frequency": 0.49,
+    "repeat_prs_3plus_comments": 18
+   },
+   "top_refs": [
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/153428#issuecomment-3197129265",
+     "pr": 153428,
+     "reviewer": "EugeneZelenko",
+     "pr_state": "open",
+     "review_state": "COMMENTED",
+     "wording": 0.55,
+     "outcome": 0.7,
+     "regular": true,
+     "score": 0.644
+    },
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/74663#pullrequestreview-1773628211",
+     "pr": 74663,
+     "reviewer": "PiotrZSL",
+     "pr_state": "closed-unmerged",
+     "review_state": "CHANGES_REQUESTED",
+     "wording": 0.4,
+     "outcome": 0.6,
+     "regular": true,
+     "score": 0.625
+    },
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/118120#pullrequestreview-2918447266",
+     "pr": 118120,
+     "reviewer": "vbvictor",
+     "pr_state": "closed-unmerged",
+     "review_state": "CHANGES_REQUESTED",
+     "wording": 0.4,
+     "outcome": 0.6,
+     "regular": true,
+     "score": 0.625
+    }
+   ]
+  },
+  {
+   "id": "g-39",
+   "title": "Test every documented behavior, including edge cases and variants",
+   "group": "Tests",
+   "score": 62.1,
+   "tag": "High",
+   "mechanical": false,
+   "mechanical_penalty_applied": false,
+   "signals": {
+    "refs_scored": 203,
+    "prs": 64,
+    "reviewers": 30,
+    "closed_unmerged_prs": 4,
+    "strong_share": 0.039,
+    "changes_requested_refs": 44,
+    "regular_share": 0.818,
+    "mean_wording": 0.397,
+    "mean_outcome": 0.107,
+    "top_ref_severity": 0.547,
+    "persistence": 0.976,
+    "frequency": 0.742,
+    "repeat_prs_3plus_comments": 32
+   },
+   "top_refs": [
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/118120#discussion_r2178162930",
+     "pr": 118120,
+     "reviewer": "denzor200",
+     "pr_state": "closed-unmerged",
+     "review_state": "CHANGES_REQUESTED",
+     "wording": 1.0,
+     "outcome": 0.6,
+     "regular": true,
+     "score": 0.85
+    },
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/160150#discussion_r2417631471",
+     "pr": 160150,
+     "reviewer": "vbvictor",
+     "pr_state": "open",
+     "review_state": "COMMENTED",
+     "wording": 1.0,
+     "outcome": 0.4,
+     "regular": true,
+     "score": 0.7
+    },
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/160150#discussion_r2539633005",
+     "pr": 160150,
+     "reviewer": "localspook",
+     "pr_state": "open",
+     "review_state": "COMMENTED",
+     "wording": 1.0,
+     "outcome": 0.4,
+     "regular": true,
+     "score": 0.7
+    }
+   ]
+  },
+  {
+   "id": "g-31",
+   "title": "Handle macros, templates, system headers and implicit code explicitly",
+   "group": "Matcher and AST correctness",
+   "score": 61.8,
+   "tag": "Medium",
+   "mechanical": false,
+   "mechanical_penalty_applied": false,
+   "signals": {
+    "refs_scored": 139,
+    "prs": 51,
+    "reviewers": 24,
+    "closed_unmerged_prs": 4,
+    "strong_share": 0.072,
+    "changes_requested_refs": 30,
+    "regular_share": 0.885,
+    "mean_wording": 0.395,
+    "mean_outcome": 0.134,
+    "top_ref_severity": 0.556,
+    "persistence": 0.95,
+    "frequency": 0.604,
+    "repeat_prs_3plus_comments": 25
+   },
+   "top_refs": [
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/67467#issuecomment-1838775631",
+     "pr": 67467,
+     "reviewer": "5chmidti",
+     "pr_state": "open",
+     "review_state": "COMMENTED",
+     "wording": 1.0,
+     "outcome": 0.4,
+     "regular": true,
+     "score": 0.7
+    },
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/168406#discussion_r2653650820",
+     "pr": 168406,
+     "reviewer": "vbvictor",
+     "pr_state": "open",
+     "review_state": "COMMENTED",
+     "wording": 1.0,
+     "outcome": 0.4,
+     "regular": true,
+     "score": 0.7
+    },
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/84481#issuecomment-2063629023",
+     "pr": 84481,
+     "reviewer": "5chmidti",
+     "pr_state": "merged",
+     "review_state": "COMMENTED",
+     "wording": 1.0,
+     "outcome": 0.2,
+     "regular": true,
+     "score": 0.625
+    }
+   ]
+  },
+  {
+   "id": "g-46",
+   "title": "Write docs that explain rationale with accurate examples and limits",
+   "group": "Documentation and release notes",
+   "score": 61.7,
+   "tag": "Medium",
+   "mechanical": false,
+   "mechanical_penalty_applied": false,
+   "signals": {
+    "refs_scored": 251,
+    "prs": 74,
+    "reviewers": 30,
+    "closed_unmerged_prs": 9,
+    "strong_share": 0.036,
+    "changes_requested_refs": 39,
+    "regular_share": 0.861,
+    "mean_wording": 0.373,
+    "mean_outcome": 0.147,
+    "top_ref_severity": 0.536,
+    "persistence": 0.985,
+    "frequency": 0.812,
+    "repeat_prs_3plus_comments": 37
+   },
+   "top_refs": [
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/74663#discussion_r1421374759",
+     "pr": 74663,
+     "reviewer": "PiotrZSL",
+     "pr_state": "closed-unmerged",
+     "review_state": "CHANGES_REQUESTED",
+     "wording": 0.55,
+     "outcome": 0.6,
+     "regular": true,
+     "score": 0.681
+    },
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/130421#discussion_r2119238876",
+     "pr": 130421,
+     "reviewer": "EugeneZelenko",
+     "pr_state": "closed-unmerged",
+     "review_state": "COMMENTED",
+     "wording": 0.3,
+     "outcome": 1.0,
+     "regular": true,
+     "score": 0.663
+    },
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/130421#discussion_r2119239572",
+     "pr": 130421,
+     "reviewer": "EugeneZelenko",
+     "pr_state": "closed-unmerged",
+     "review_state": "COMMENTED",
+     "wording": 0.3,
+     "outcome": 1.0,
+     "regular": true,
+     "score": 0.663
+    }
+   ]
+  },
+  {
+   "id": "g-25",
+   "title": "Use idiomatic matchers and existing utilities and frameworks",
+   "group": "Matcher and AST correctness",
+   "score": 61.0,
+   "tag": "Medium",
+   "mechanical": false,
+   "mechanical_penalty_applied": false,
+   "signals": {
+    "refs_scored": 184,
+    "prs": 52,
+    "reviewers": 28,
+    "closed_unmerged_prs": 5,
+    "strong_share": 0.049,
+    "changes_requested_refs": 38,
+    "regular_share": 0.859,
+    "mean_wording": 0.369,
+    "mean_outcome": 0.107,
+    "top_ref_severity": 0.539,
+    "persistence": 0.958,
+    "frequency": 0.707,
+    "repeat_prs_3plus_comments": 28
+   },
+   "top_refs": [
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/118120#discussion_r2094524450",
+     "pr": 118120,
+     "reviewer": "denzor200",
+     "pr_state": "closed-unmerged",
+     "review_state": "CHANGES_REQUESTED",
+     "wording": 1.0,
+     "outcome": 0.6,
+     "regular": true,
+     "score": 0.85
+    },
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/168406#discussion_r2644951354",
+     "pr": 168406,
+     "reviewer": "zwuis",
+     "pr_state": "open",
+     "review_state": "COMMENTED",
+     "wording": 1.0,
+     "outcome": 0.4,
+     "regular": true,
+     "score": 0.7
+    },
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/168406#discussion_r2550005195",
+     "pr": 168406,
+     "reviewer": "vbvictor",
+     "pr_state": "open",
+     "review_state": "COMMENTED",
+     "wording": 1.0,
+     "outcome": 0.4,
+     "regular": true,
+     "score": 0.7
+    }
+   ]
+  },
+  {
+   "id": "g-22",
+   "title": "Build fix-its from source ranges with lexer utilities; keep edits minimal and preserve user formatting",
+   "group": "Fix-its",
+   "score": 59.3,
+   "tag": "Medium",
+   "mechanical": false,
+   "mechanical_penalty_applied": false,
+   "signals": {
+    "refs_scored": 87,
+    "prs": 27,
+    "reviewers": 16,
+    "closed_unmerged_prs": 1,
+    "strong_share": 0.069,
+    "changes_requested_refs": 23,
+    "regular_share": 0.862,
+    "mean_wording": 0.409,
+    "mean_outcome": 0.099,
+    "top_ref_severity": 0.558,
+    "persistence": 0.829,
+    "frequency": 0.44,
+    "repeat_prs_3plus_comments": 15
+   },
+   "top_refs": [
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/74663#discussion_r1421370670",
+     "pr": 74663,
+     "reviewer": "PiotrZSL",
+     "pr_state": "closed-unmerged",
+     "review_state": "CHANGES_REQUESTED",
+     "wording": 1.0,
+     "outcome": 0.6,
+     "regular": true,
+     "score": 0.85
+    },
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/74663#discussion_r1421374395",
+     "pr": 74663,
+     "reviewer": "PiotrZSL",
+     "pr_state": "closed-unmerged",
+     "review_state": "CHANGES_REQUESTED",
+     "wording": 1.0,
+     "outcome": 0.6,
+     "regular": true,
+     "score": 0.85
+    },
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/157213#discussion_r2346157713",
+     "pr": 157213,
+     "reviewer": "vbvictor",
+     "pr_state": "open",
+     "review_state": "COMMENTED",
+     "wording": 0.55,
+     "outcome": 0.7,
+     "regular": true,
+     "score": 0.644
+    }
+   ]
+  },
+  {
+   "id": "g-61",
+   "title": "Disclose AI assistance in the PR",
+   "group": "AI use and reviewer burden",
+   "score": 59.0,
+   "tag": "Medium",
+   "mechanical": false,
+   "mechanical_penalty_applied": false,
+   "signals": {
+    "refs_scored": 57,
+    "prs": 17,
+    "reviewers": 18,
+    "closed_unmerged_prs": 2,
+    "strong_share": 0.193,
+    "changes_requested_refs": 1,
+    "regular_share": 0.491,
+    "mean_wording": 0.531,
+    "mean_outcome": 0.146,
+    "top_ref_severity": 0.589,
+    "persistence": 0.689,
+    "frequency": 0.316,
+    "repeat_prs_3plus_comments": 7
+   },
+   "top_refs": [
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/203474#issuecomment-4688940740",
+     "pr": 203474,
+     "reviewer": "zeyi2",
+     "pr_state": "closed-unmerged",
+     "review_state": "COMMENTED",
+     "wording": 1.0,
+     "outcome": 0.6,
+     "regular": true,
+     "score": 0.775
+    },
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/203474#discussion_r3500156353",
+     "pr": 203474,
+     "reviewer": "AntonyCJ30",
+     "pr_state": "closed-unmerged",
+     "review_state": "COMMENTED",
+     "wording": 0.4,
+     "outcome": 1.0,
+     "regular": false,
+     "score": 0.625
+    },
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/203474#discussion_r3499975163",
+     "pr": 203474,
+     "reviewer": "vbvictor",
+     "pr_state": "closed-unmerged",
+     "review_state": "CHANGES_REQUESTED",
+     "wording": 0.4,
+     "outcome": 0.6,
+     "regular": true,
+     "score": 0.625
+    }
+   ]
+  },
+  {
+   "id": "g-41",
+   "title": "Write RUN lines correctly and test each supported standard",
+   "group": "Tests",
+   "score": 58.8,
+   "tag": "Medium",
+   "mechanical": false,
+   "mechanical_penalty_applied": false,
+   "signals": {
+    "refs_scored": 207,
+    "prs": 57,
+    "reviewers": 29,
+    "closed_unmerged_prs": 4,
+    "strong_share": 0.029,
+    "changes_requested_refs": 16,
+    "regular_share": 0.812,
+    "mean_wording": 0.394,
+    "mean_outcome": 0.137,
+    "top_ref_severity": 0.506,
+    "persistence": 0.966,
+    "frequency": 0.748,
+    "repeat_prs_3plus_comments": 29
+   },
+   "top_refs": [
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/99713#discussion_r1685270275",
+     "pr": 99713,
+     "reviewer": "njames93",
+     "pr_state": "open",
+     "review_state": "CHANGES_REQUESTED",
+     "wording": 1.0,
+     "outcome": 0.4,
+     "regular": false,
+     "score": 0.7
+    },
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/160150#discussion_r2433857916",
+     "pr": 160150,
+     "reviewer": "localspook",
+     "pr_state": "open",
+     "review_state": "COMMENTED",
+     "wording": 0.55,
+     "outcome": 0.7,
+     "regular": true,
+     "score": 0.644
+    },
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/146970#discussion_r2408273412",
+     "pr": 146970,
+     "reviewer": "vbvictor",
+     "pr_state": "open",
+     "review_state": "COMMENTED",
+     "wording": 0.55,
+     "outcome": 0.7,
+     "regular": true,
+     "score": 0.644
+    }
+   ]
+  },
+  {
+   "id": "g-62",
+   "title": "Understand and be able to explain every line; respect reviewer time",
+   "group": "AI use and reviewer burden",
+   "score": 58.8,
+   "tag": "Medium",
+   "mechanical": false,
+   "mechanical_penalty_applied": false,
+   "signals": {
+    "refs_scored": 18,
+    "prs": 7,
+    "reviewers": 6,
+    "closed_unmerged_prs": 1,
+    "strong_share": 0.222,
+    "changes_requested_refs": 1,
+    "regular_share": 0.556,
+    "mean_wording": 0.561,
+    "mean_outcome": 0.211,
+    "top_ref_severity": 0.653,
+    "persistence": 0.402,
+    "frequency": 0.113,
+    "repeat_prs_3plus_comments": 3
+   },
+   "top_refs": [
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/203474#issuecomment-4845311330",
+     "pr": 203474,
+     "reviewer": "vbvictor",
+     "pr_state": "closed-unmerged",
+     "review_state": "COMMENTED",
+     "wording": 1.0,
+     "outcome": 0.6,
+     "regular": true,
+     "score": 0.775
+    },
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/191218#pullrequestreview-4086120343",
+     "pr": 191218,
+     "reviewer": "unterumarmung",
+     "pr_state": "open",
+     "review_state": "COMMENTED",
+     "wording": 1.0,
+     "outcome": 0.3,
+     "regular": true,
+     "score": 0.663
+    },
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/196893#discussion_r3229262781",
+     "pr": 196893,
+     "reviewer": "unterumarmung",
+     "pr_state": "open",
+     "review_state": "CHANGES_REQUESTED",
+     "wording": 1.0,
+     "outcome": 0.0,
+     "regular": true,
+     "score": 0.625
+    }
+   ]
+  },
+  {
+   "id": "g-05",
+   "title": "Do not add checks specific to a third-party library or framework",
+   "group": "Scope and need for the check",
+   "score": 58.5,
+   "tag": "Medium",
+   "mechanical": false,
+   "mechanical_penalty_applied": false,
+   "signals": {
+    "refs_scored": 10,
+    "prs": 2,
+    "reviewers": 7,
+    "closed_unmerged_prs": 2,
+    "strong_share": 0.2,
+    "changes_requested_refs": 0,
+    "regular_share": 0.7,
+    "mean_wording": 0.465,
+    "mean_outcome": 0.64,
+    "top_ref_severity": 0.669,
+    "persistence": 0.311,
+    "frequency": 0.064,
+    "repeat_prs_3plus_comments": 2
+   },
+   "top_refs": [
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/126425#issuecomment-2648022924",
+     "pr": 126425,
+     "reviewer": "mikecrowe",
+     "pr_state": "closed-unmerged",
+     "review_state": "COMMENTED",
+     "wording": 1.0,
+     "outcome": 0.6,
+     "regular": false,
+     "score": 0.7
+    },
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/126425#issuecomment-2647890683",
+     "pr": 126425,
+     "reviewer": "AaronBallman",
+     "pr_state": "closed-unmerged",
+     "review_state": "COMMENTED",
+     "wording": 0.4,
+     "outcome": 1.0,
+     "regular": true,
+     "score": 0.7
+    },
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/126425#issuecomment-2646766113",
+     "pr": 126425,
+     "reviewer": "HerrCai0907",
+     "pr_state": "closed-unmerged",
+     "review_state": "COMMENTED",
+     "wording": 0.55,
+     "outcome": 0.6,
+     "regular": true,
+     "score": 0.606
+    }
+   ]
+  },
+  {
+   "id": "g-13",
+   "title": "Rename and move checks with rename_check.py, keeping history, references and old name aliases",
+   "group": "Naming, module placement and aliases",
+   "score": 57.3,
+   "tag": "Medium",
+   "mechanical": false,
+   "mechanical_penalty_applied": false,
+   "signals": {
+    "refs_scored": 115,
+    "prs": 29,
+    "reviewers": 15,
+    "closed_unmerged_prs": 3,
+    "strong_share": 0.052,
+    "changes_requested_refs": 11,
+    "regular_share": 0.93,
+    "mean_wording": 0.438,
+    "mean_outcome": 0.068,
+    "top_ref_severity": 0.524,
+    "persistence": 0.846,
+    "frequency": 0.535,
+    "repeat_prs_3plus_comments": 17
+   },
+   "top_refs": [
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/118120#pullrequestreview-3073009300",
+     "pr": 118120,
+     "reviewer": "carlosgalvezp",
+     "pr_state": "closed-unmerged",
+     "review_state": "CHANGES_REQUESTED",
+     "wording": 0.4,
+     "outcome": 0.6,
+     "regular": true,
+     "score": 0.625
+    },
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/173484#discussion_r2646640929",
+     "pr": 173484,
+     "reviewer": "zeyi2",
+     "pr_state": "merged",
+     "review_state": "CHANGES_REQUESTED",
+     "wording": 1.0,
+     "outcome": 0.0,
+     "regular": true,
+     "score": 0.625
+    },
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/180868#pullrequestreview-3785012527",
+     "pr": 180868,
+     "reviewer": "zwuis",
+     "pr_state": "closed-unmerged",
+     "review_state": "COMMENTED",
+     "wording": 0.55,
+     "outcome": 0.6,
+     "regular": true,
+     "score": 0.606
+    }
+   ]
+  },
+  {
+   "id": "g-26",
+   "title": "Keep matchers and check() cheap",
+   "group": "Matcher and AST correctness",
+   "score": 56.8,
+   "tag": "Medium",
+   "mechanical": false,
+   "mechanical_penalty_applied": false,
+   "signals": {
+    "refs_scored": 126,
+    "prs": 28,
+    "reviewers": 18,
+    "closed_unmerged_prs": 0,
+    "strong_share": 0.032,
+    "changes_requested_refs": 29,
+    "regular_share": 0.905,
+    "mean_wording": 0.353,
+    "mean_outcome": 0.106,
+    "top_ref_severity": 0.513,
+    "persistence": 0.859,
+    "frequency": 0.568,
+    "repeat_prs_3plus_comments": 19
+   },
+   "top_refs": [
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/139525#discussion_r2514253494",
+     "pr": 139525,
+     "reviewer": "vbvictor",
+     "pr_state": "open",
+     "review_state": "COMMENTED",
+     "wording": 1.0,
+     "outcome": 0.4,
+     "regular": true,
+     "score": 0.7
+    },
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/121291#discussion_r1899508921",
+     "pr": 121291,
+     "reviewer": "5chmidti",
+     "pr_state": "merged",
+     "review_state": "CHANGES_REQUESTED",
+     "wording": 1.0,
+     "outcome": 0.0,
+     "regular": true,
+     "score": 0.625
+    },
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/76065#discussion_r1442725684",
+     "pr": 76065,
+     "reviewer": "PiotrZSL",
+     "pr_state": "open",
+     "review_state": "CHANGES_REQUESTED",
+     "wording": 0.55,
+     "outcome": 0.4,
+     "regular": true,
+     "score": 0.606
+    }
+   ]
+  },
+  {
+   "id": "g-20",
+   "title": "Decide deliberately whether to offer a fix-it; ambiguity means no fix",
+   "group": "Fix-its",
+   "score": 56.7,
+   "tag": "Medium",
+   "mechanical": false,
+   "mechanical_penalty_applied": false,
+   "signals": {
+    "refs_scored": 22,
+    "prs": 9,
+    "reviewers": 10,
+    "closed_unmerged_prs": 2,
+    "strong_share": 0.091,
+    "changes_requested_refs": 3,
+    "regular_share": 0.727,
+    "mean_wording": 0.425,
+    "mean_outcome": 0.345,
+    "top_ref_severity": 0.61,
+    "persistence": 0.482,
+    "frequency": 0.136,
+    "repeat_prs_3plus_comments": 3
+   },
+   "top_refs": [
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/183384#issuecomment-3985509166",
+     "pr": 183384,
+     "reviewer": "unterumarmung",
+     "pr_state": "closed-unmerged",
+     "review_state": "COMMENTED",
+     "wording": 1.0,
+     "outcome": 0.6,
+     "regular": true,
+     "score": 0.775
+    },
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/146970#issuecomment-3034213726",
+     "pr": 146970,
+     "reviewer": "jj-marr",
+     "pr_state": "open",
+     "review_state": "COMMENTED",
+     "wording": 1.0,
+     "outcome": 0.4,
+     "regular": false,
+     "score": 0.625
+    },
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/146553#discussion_r2178064113",
+     "pr": 146553,
+     "reviewer": "denzor200",
+     "pr_state": "closed-unmerged",
+     "review_state": "COMMENTED",
+     "wording": 0.55,
+     "outcome": 0.6,
+     "regular": true,
+     "score": 0.606
+    }
+   ]
+  },
+  {
+   "id": "g-37",
+   "title": "Make diagnostics say what is wrong, why and how to fix it",
+   "group": "Diagnostics",
+   "score": 56.4,
+   "tag": "Medium",
+   "mechanical": false,
+   "mechanical_penalty_applied": false,
+   "signals": {
+    "refs_scored": 49,
+    "prs": 22,
+    "reviewers": 11,
+    "closed_unmerged_prs": 0,
+    "strong_share": 0.122,
+    "changes_requested_refs": 12,
+    "regular_share": 0.878,
+    "mean_wording": 0.415,
+    "mean_outcome": 0.094,
+    "top_ref_severity": 0.557,
+    "persistence": 0.694,
+    "frequency": 0.279,
+    "repeat_prs_3plus_comments": 7
+   },
+   "top_refs": [
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/82403#discussion_r1496412033",
+     "pr": 82403,
+     "reviewer": "PiotrZSL",
+     "pr_state": "merged",
+     "review_state": "CHANGES_REQUESTED",
+     "wording": 1.0,
+     "outcome": 0.0,
+     "regular": true,
+     "score": 0.625
+    },
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/90830#pullrequestreview-2035200868",
+     "pr": 90830,
+     "reviewer": "PiotrZSL",
+     "pr_state": "merged",
+     "review_state": "CHANGES_REQUESTED",
+     "wording": 1.0,
+     "outcome": 0.0,
+     "regular": true,
+     "score": 0.625
+    },
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/78022#discussion_r1451668505",
+     "pr": 78022,
+     "reviewer": "PiotrZSL",
+     "pr_state": "merged",
+     "review_state": "CHANGES_REQUESTED",
+     "wording": 1.0,
+     "outcome": 0.0,
+     "regular": true,
+     "score": 0.625
+    }
+   ]
+  },
+  {
+   "id": "g-34",
+   "title": "Implement options correctly: constructor init, storeOptions, matchesAnyListedName, IgnoreMacros",
+   "group": "Options and configuration",
+   "score": 56.3,
+   "tag": "Medium",
+   "mechanical": false,
+   "mechanical_penalty_applied": false,
+   "signals": {
+    "refs_scored": 111,
+    "prs": 21,
+    "reviewers": 23,
+    "closed_unmerged_prs": 2,
+    "strong_share": 0.036,
+    "changes_requested_refs": 23,
+    "regular_share": 0.793,
+    "mean_wording": 0.357,
+    "mean_outcome": 0.139,
+    "top_ref_severity": 0.524,
+    "persistence": 0.787,
+    "frequency": 0.523,
+    "repeat_prs_3plus_comments": 12
+   },
+   "top_refs": [
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/117529#discussion_r1856830797",
+     "pr": 117529,
+     "reviewer": "PiotrZSL",
+     "pr_state": "open",
+     "review_state": "CHANGES_REQUESTED",
+     "wording": 0.3,
+     "outcome": 0.7,
+     "regular": true,
+     "score": 0.625
+    },
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/153428#discussion_r2285547814",
+     "pr": 153428,
+     "reviewer": "balazske",
+     "pr_state": "open",
+     "review_state": "COMMENTED",
+     "wording": 1.0,
+     "outcome": 0.4,
+     "regular": false,
+     "score": 0.625
+    },
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/125420#discussion_r1938535606",
+     "pr": 125420,
+     "reviewer": "EugeneZelenko",
+     "pr_state": "closed-unmerged",
+     "review_state": "COMMENTED",
+     "wording": 0.55,
+     "outcome": 0.6,
+     "regular": true,
+     "score": 0.606
+    }
+   ]
+  },
+  {
+   "id": "g-27",
+   "title": "Cover all relevant AST node kinds and know matcher limits, spelled form and else-if nesting",
+   "group": "Matcher and AST correctness",
+   "score": 56.1,
+   "tag": "Medium",
+   "mechanical": false,
+   "mechanical_penalty_applied": false,
+   "signals": {
+    "refs_scored": 29,
+    "prs": 8,
+    "reviewers": 12,
+    "closed_unmerged_prs": 0,
+    "strong_share": 0.103,
+    "changes_requested_refs": 8,
+    "regular_share": 0.517,
+    "mean_wording": 0.436,
+    "mean_outcome": 0.138,
+    "top_ref_severity": 0.591,
+    "persistence": 0.531,
+    "frequency": 0.176,
+    "repeat_prs_3plus_comments": 5
+   },
+   "top_refs": [
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/86448#discussion_r1612295069",
+     "pr": 86448,
+     "reviewer": "isuckatcs",
+     "pr_state": "open",
+     "review_state": "CHANGES_REQUESTED",
+     "wording": 1.0,
+     "outcome": 0.4,
+     "regular": false,
+     "score": 0.7
+    },
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/191218#pullrequestreview-4086120343",
+     "pr": 191218,
+     "reviewer": "unterumarmung",
+     "pr_state": "open",
+     "review_state": "COMMENTED",
+     "wording": 1.0,
+     "outcome": 0.3,
+     "regular": true,
+     "score": 0.663
+    },
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/86448#discussion_r1536930663",
+     "pr": 86448,
+     "reviewer": "isuckatcs",
+     "pr_state": "open",
+     "review_state": "CHANGES_REQUESTED",
+     "wording": 0.4,
+     "outcome": 0.7,
+     "regular": false,
+     "score": 0.588
+    }
+   ]
+  },
+  {
+   "id": "g-06",
+   "title": "Keep the check focused on one concern with a tight, generic scope",
+   "group": "Scope and need for the check",
+   "score": 55.6,
+   "tag": "Medium",
+   "mechanical": false,
+   "mechanical_penalty_applied": false,
+   "signals": {
+    "refs_scored": 28,
+    "prs": 11,
+    "reviewers": 10,
+    "closed_unmerged_prs": 1,
+    "strong_share": 0.179,
+    "changes_requested_refs": 1,
+    "regular_share": 0.893,
+    "mean_wording": 0.47,
+    "mean_outcome": 0.071,
+    "top_ref_severity": 0.584,
+    "persistence": 0.531,
+    "frequency": 0.17,
+    "repeat_prs_3plus_comments": 4
+   },
+   "top_refs": [
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/131455#pullrequestreview-2687908104",
+     "pr": 131455,
+     "reviewer": "PiotrZSL",
+     "pr_state": "open",
+     "review_state": "COMMENTED",
+     "wording": 1.0,
+     "outcome": 0.4,
+     "regular": true,
+     "score": 0.7
+    },
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/126425#discussion_r1949428354",
+     "pr": 126425,
+     "reviewer": "AaronBallman",
+     "pr_state": "closed-unmerged",
+     "review_state": "COMMENTED",
+     "wording": 0.55,
+     "outcome": 0.6,
+     "regular": true,
+     "score": 0.606
+    },
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/113144#discussion_r1876009620",
+     "pr": 113144,
+     "reviewer": "carlosgalvezp",
+     "pr_state": "merged",
+     "review_state": "COMMENTED",
+     "wording": 1.0,
+     "outcome": 0.0,
+     "regular": true,
+     "score": 0.55
+    }
+   ]
+  },
+  {
+   "id": "g-30",
+   "title": "Follow dataflow framework idioms and avoid expensive solving",
+   "group": "Matcher and AST correctness",
+   "score": 54.5,
+   "tag": "Medium",
+   "mechanical": false,
+   "mechanical_penalty_applied": false,
+   "signals": {
+    "refs_scored": 24,
+    "prs": 1,
+    "reviewers": 3,
+    "closed_unmerged_prs": 0,
+    "strong_share": 0.208,
+    "changes_requested_refs": 1,
+    "regular_share": 0,
+    "mean_wording": 0.496,
+    "mean_outcome": 0.4,
+    "top_ref_severity": 0.64,
+    "persistence": 0.173,
+    "frequency": 0.148,
+    "repeat_prs_3plus_comments": 1
+   },
+   "top_refs": [
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/84166#discussion_r1615904315",
+     "pr": 84166,
+     "reviewer": "martinboehme",
+     "pr_state": "open",
+     "review_state": "CHANGES_REQUESTED",
+     "wording": 1.0,
+     "outcome": 0.4,
+     "regular": false,
+     "score": 0.7
+    },
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/84166#discussion_r1514920873",
+     "pr": 84166,
+     "reviewer": "gribozavr",
+     "pr_state": "open",
+     "review_state": "COMMENTED",
+     "wording": 1.0,
+     "outcome": 0.4,
+     "regular": false,
+     "score": 0.625
+    },
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/84166#discussion_r1530025987",
+     "pr": 84166,
+     "reviewer": "martinboehme",
+     "pr_state": "open",
+     "review_state": "COMMENTED",
+     "wording": 1.0,
+     "outcome": 0.4,
+     "regular": false,
+     "score": 0.625
+    }
+   ]
+  },
+  {
+   "id": "g-38",
+   "title": "Anchor diagnostics at the right range; use notes and stream ranges and entities",
+   "group": "Diagnostics",
+   "score": 54.2,
+   "tag": "Medium",
+   "mechanical": false,
+   "mechanical_penalty_applied": false,
+   "signals": {
+    "refs_scored": 49,
+    "prs": 15,
+    "reviewers": 13,
+    "closed_unmerged_prs": 0,
+    "strong_share": 0.082,
+    "changes_requested_refs": 10,
+    "regular_share": 0.837,
+    "mean_wording": 0.386,
+    "mean_outcome": 0.073,
+    "top_ref_severity": 0.532,
+    "persistence": 0.679,
+    "frequency": 0.279,
+    "repeat_prs_3plus_comments": 9
+   },
+   "top_refs": [
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/160150#discussion_r2534463235",
+     "pr": 160150,
+     "reviewer": "vbvictor",
+     "pr_state": "open",
+     "review_state": "COMMENTED",
+     "wording": 1.0,
+     "outcome": 0.4,
+     "regular": true,
+     "score": 0.7
+    },
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/114244#discussion_r1835542701",
+     "pr": 114244,
+     "reviewer": "5chmidti",
+     "pr_state": "open",
+     "review_state": "CHANGES_REQUESTED",
+     "wording": 0.55,
+     "outcome": 0.4,
+     "regular": true,
+     "score": 0.606
+    },
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/91951#discussion_r1664669178",
+     "pr": 91951,
+     "reviewer": "PiotrZSL",
+     "pr_state": "merged",
+     "review_state": "APPROVED",
+     "wording": 1.0,
+     "outcome": 0.0,
+     "regular": true,
+     "score": 0.563
+    }
+   ]
+  },
+  {
+   "id": "g-18",
+   "title": "Consider unusual project layouts, platforms and library differences",
+   "group": "False positives and real-world validation",
+   "score": 52.5,
+   "tag": "Medium",
+   "mechanical": false,
+   "mechanical_penalty_applied": false,
+   "signals": {
+    "refs_scored": 56,
+    "prs": 12,
+    "reviewers": 10,
+    "closed_unmerged_prs": 0,
+    "strong_share": 0.036,
+    "changes_requested_refs": 4,
+    "regular_share": 0.982,
+    "mean_wording": 0.41,
+    "mean_outcome": 0.08,
+    "top_ref_severity": 0.522,
+    "persistence": 0.613,
+    "frequency": 0.312,
+    "repeat_prs_3plus_comments": 8
+   },
+   "top_refs": [
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/131455#pullrequestreview-2687908104",
+     "pr": 131455,
+     "reviewer": "PiotrZSL",
+     "pr_state": "open",
+     "review_state": "COMMENTED",
+     "wording": 1.0,
+     "outcome": 0.4,
+     "regular": true,
+     "score": 0.7
+    },
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/90830#pullrequestreview-2035200868",
+     "pr": 90830,
+     "reviewer": "PiotrZSL",
+     "pr_state": "merged",
+     "review_state": "CHANGES_REQUESTED",
+     "wording": 1.0,
+     "outcome": 0.0,
+     "regular": true,
+     "score": 0.625
+    },
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/131455#issuecomment-2726738119",
+     "pr": 131455,
+     "reviewer": "firewave",
+     "pr_state": "open",
+     "review_state": "COMMENTED",
+     "wording": 0.4,
+     "outcome": 0.7,
+     "regular": true,
+     "score": 0.588
+    }
+   ]
+  },
+  {
+   "id": "g-19",
+   "title": "Handle inheritance, typedefs, aliases, canonical types and null results of the target type",
+   "group": "False positives and real-world validation",
+   "score": 52.3,
+   "tag": "Medium",
+   "mechanical": false,
+   "mechanical_penalty_applied": false,
+   "signals": {
+    "refs_scored": 53,
+    "prs": 21,
+    "reviewers": 15,
+    "closed_unmerged_prs": 1,
+    "strong_share": 0.019,
+    "changes_requested_refs": 8,
+    "regular_share": 0.774,
+    "mean_wording": 0.39,
+    "mean_outcome": 0.102,
+    "top_ref_severity": 0.497,
+    "persistence": 0.738,
+    "frequency": 0.298,
+    "repeat_prs_3plus_comments": 9
+   },
+   "top_refs": [
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/147809#discussion_r2195890103",
+     "pr": 147809,
+     "reviewer": "vbvictor",
+     "pr_state": "open",
+     "review_state": "CHANGES_REQUESTED",
+     "wording": 0.55,
+     "outcome": 0.4,
+     "regular": true,
+     "score": 0.606
+    },
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/67467#issuecomment-1981459000",
+     "pr": 67467,
+     "reviewer": "PiotrZSL",
+     "pr_state": "open",
+     "review_state": "COMMENTED",
+     "wording": 0.55,
+     "outcome": 0.4,
+     "regular": true,
+     "score": 0.531
+    },
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/67467#discussion_r1414926222",
+     "pr": 67467,
+     "reviewer": "PiotrZSL",
+     "pr_state": "open",
+     "review_state": "COMMENTED",
+     "wording": 0.55,
+     "outcome": 0.4,
+     "regular": true,
+     "score": 0.531
+    }
+   ]
+  },
+  {
+   "id": "g-14",
+   "title": "Provide and document aliases (CERT, CppCoreGuidelines, renames) correctly",
+   "group": "Naming, module placement and aliases",
+   "score": 50.0,
+   "tag": "Medium",
+   "mechanical": false,
+   "mechanical_penalty_applied": false,
+   "signals": {
+    "refs_scored": 78,
+    "prs": 19,
+    "reviewers": 14,
+    "closed_unmerged_prs": 1,
+    "strong_share": 0.026,
+    "changes_requested_refs": 11,
+    "regular_share": 0.936,
+    "mean_wording": 0.396,
+    "mean_outcome": 0.023,
+    "top_ref_severity": 0.46,
+    "persistence": 0.749,
+    "frequency": 0.405,
+    "repeat_prs_3plus_comments": 12
+   },
+   "top_refs": [
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/130421#issuecomment-2767171484",
+     "pr": 130421,
+     "reviewer": "carlosgalvezp",
+     "pr_state": "closed-unmerged",
+     "review_state": "COMMENTED",
+     "wording": 0.55,
+     "outcome": 0.6,
+     "regular": true,
+     "score": 0.606
+    },
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/130421#discussion_r2119137007",
+     "pr": 130421,
+     "reviewer": "vbvictor",
+     "pr_state": "closed-unmerged",
+     "review_state": "COMMENTED",
+     "wording": 0.55,
+     "outcome": 0.6,
+     "regular": true,
+     "score": 0.606
+    },
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/167143#discussion_r2506958535",
+     "pr": 167143,
+     "reviewer": "zeyi2",
+     "pr_state": "merged",
+     "review_state": "COMMENTED",
+     "wording": 1.0,
+     "outcome": 0.0,
+     "regular": true,
+     "score": 0.55
+    }
+   ]
+  },
+  {
+   "id": "g-29",
+   "title": "Never parse source text manually; use the AST and Lexer",
+   "group": "Matcher and AST correctness",
+   "score": 46.5,
+   "tag": "Medium",
+   "mechanical": false,
+   "mechanical_penalty_applied": false,
+   "signals": {
+    "refs_scored": 23,
+    "prs": 3,
+    "reviewers": 6,
+    "closed_unmerged_prs": 0,
+    "strong_share": 0.087,
+    "changes_requested_refs": 10,
+    "regular_share": 0.826,
+    "mean_wording": 0.443,
+    "mean_outcome": 0.0,
+    "top_ref_severity": 0.509,
+    "persistence": 0.339,
+    "frequency": 0.142,
+    "repeat_prs_3plus_comments": 3
+   },
+   "top_refs": [
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/84481#pullrequestreview-1924992115",
+     "pr": 84481,
+     "reviewer": "PiotrZSL",
+     "pr_state": "merged",
+     "review_state": "CHANGES_REQUESTED",
+     "wording": 1.0,
+     "outcome": 0.0,
+     "regular": true,
+     "score": 0.625
+    },
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/189274#discussion_r3006621258",
+     "pr": 189274,
+     "reviewer": "localspook",
+     "pr_state": "merged",
+     "review_state": "COMMENTED",
+     "wording": 1.0,
+     "outcome": 0.0,
+     "regular": true,
+     "score": 0.55
+    },
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/84481#discussion_r1517788915",
+     "pr": 84481,
+     "reviewer": "PiotrZSL",
+     "pr_state": "merged",
+     "review_state": "CHANGES_REQUESTED",
+     "wording": 0.55,
+     "outcome": 0.0,
+     "regular": true,
+     "score": 0.456
+    }
+   ]
+  },
+  {
+   "id": "g-40",
+   "title": "Add negative tests and mark known gaps with TODO/FIXME",
+   "group": "Tests",
+   "score": 45.9,
+   "tag": "Medium",
+   "mechanical": false,
+   "mechanical_penalty_applied": false,
+   "signals": {
+    "refs_scored": 17,
+    "prs": 8,
+    "reviewers": 8,
+    "closed_unmerged_prs": 1,
+    "strong_share": 0.0,
+    "changes_requested_refs": 2,
+    "regular_share": 0.706,
+    "mean_wording": 0.365,
+    "mean_outcome": 0.224,
+    "top_ref_severity": 0.489,
+    "persistence": 0.419,
+    "frequency": 0.107,
+    "repeat_prs_3plus_comments": 2
+   },
+   "top_refs": [
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/65189#issuecomment-1703683392",
+     "pr": 65189,
+     "reviewer": "PiotrZSL",
+     "pr_state": "closed-unmerged",
+     "review_state": "COMMENTED",
+     "wording": 0.4,
+     "outcome": 0.6,
+     "regular": true,
+     "score": 0.55
+    },
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/65189#discussion_r1313641275",
+     "pr": 65189,
+     "reviewer": "Xazax-hun",
+     "pr_state": "closed-unmerged",
+     "review_state": "COMMENTED",
+     "wording": 0.4,
+     "outcome": 0.6,
+     "regular": false,
+     "score": 0.475
+    },
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/65189#discussion_r1320220437",
+     "pr": 65189,
+     "reviewer": "Xazax-hun",
+     "pr_state": "closed-unmerged",
+     "review_state": "COMMENTED",
+     "wording": 0.4,
+     "outcome": 0.6,
+     "regular": false,
+     "score": 0.475
+    }
+   ]
+  },
+  {
+   "id": "g-49",
+   "title": "Add a correctly formatted, alphabetical release note",
+   "group": "Documentation and release notes",
+   "score": 38.8,
+   "tag": "Low",
+   "mechanical": true,
+   "mechanical_penalty_applied": true,
+   "signals": {
+    "refs_scored": 188,
+    "prs": 77,
+    "reviewers": 23,
+    "closed_unmerged_prs": 7,
+    "strong_share": 0.032,
+    "changes_requested_refs": 19,
+    "regular_share": 0.91,
+    "mean_wording": 0.437,
+    "mean_outcome": 0.155,
+    "top_ref_severity": 0.581,
+    "persistence": 0.972,
+    "frequency": 0.714,
+    "repeat_prs_3plus_comments": 25
+   },
+   "top_refs": [
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/157213#discussion_r2391307734",
+     "pr": 157213,
+     "reviewer": "EugeneZelenko",
+     "pr_state": "open",
+     "review_state": "COMMENTED",
+     "wording": 1.0,
+     "outcome": 0.7,
+     "regular": true,
+     "score": 0.813
+    },
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/118074#discussion_r1863721539",
+     "pr": 118074,
+     "reviewer": "EugeneZelenko",
+     "pr_state": "open",
+     "review_state": "COMMENTED",
+     "wording": 1.0,
+     "outcome": 0.4,
+     "regular": true,
+     "score": 0.7
+    },
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/160150#discussion_r2379506034",
+     "pr": 160150,
+     "reviewer": "EugeneZelenko",
+     "pr_state": "open",
+     "review_state": "COMMENTED",
+     "wording": 1.0,
+     "outcome": 0.4,
+     "regular": true,
+     "score": 0.7
+    }
+   ]
+  },
+  {
+   "id": "g-58",
+   "title": "Respond to every review comment promptly and ping politely",
+   "group": "Process and PR hygiene",
+   "score": 38.2,
+   "tag": "Low",
+   "mechanical": true,
+   "mechanical_penalty_applied": true,
+   "signals": {
+    "refs_scored": 214,
+    "prs": 79,
+    "reviewers": 53,
+    "closed_unmerged_prs": 10,
+    "strong_share": 0.079,
+    "changes_requested_refs": 9,
+    "regular_share": 0.621,
+    "mean_wording": 0.392,
+    "mean_outcome": 0.18,
+    "top_ref_severity": 0.565,
+    "persistence": 0.984,
+    "frequency": 0.76,
+    "repeat_prs_3plus_comments": 29
+   },
+   "top_refs": [
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/125420#issuecomment-2650777612",
+     "pr": 125420,
+     "reviewer": "firewave",
+     "pr_state": "closed-unmerged",
+     "review_state": "COMMENTED",
+     "wording": 1.0,
+     "outcome": 0.6,
+     "regular": true,
+     "score": 0.775
+    },
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/162741#issuecomment-3581397904",
+     "pr": 162741,
+     "reviewer": "vbvictor",
+     "pr_state": "open",
+     "review_state": "COMMENTED",
+     "wording": 1.0,
+     "outcome": 0.4,
+     "regular": true,
+     "score": 0.7
+    },
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/125420#issuecomment-2650807121",
+     "pr": 125420,
+     "reviewer": "steakhal",
+     "pr_state": "closed-unmerged",
+     "review_state": "COMMENTED",
+     "wording": 1.0,
+     "outcome": 0.6,
+     "regular": false,
+     "score": 0.7
+    }
+   ]
+  },
+  {
+   "id": "g-12",
+   "title": "Scaffold with add_new_check.py and keep registrations, CMake and lists consistent and alphabetical",
+   "group": "Naming, module placement and aliases",
+   "score": 38.0,
+   "tag": "Low",
+   "mechanical": true,
+   "mechanical_penalty_applied": true,
+   "signals": {
+    "refs_scored": 103,
+    "prs": 28,
+    "reviewers": 15,
+    "closed_unmerged_prs": 5,
+    "strong_share": 0.058,
+    "changes_requested_refs": 13,
+    "regular_share": 0.913,
+    "mean_wording": 0.411,
+    "mean_outcome": 0.226,
+    "top_ref_severity": 0.605,
+    "persistence": 0.831,
+    "frequency": 0.497,
+    "repeat_prs_3plus_comments": 15
+   },
+   "top_refs": [
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/74663#discussion_r1421374586",
+     "pr": 74663,
+     "reviewer": "PiotrZSL",
+     "pr_state": "closed-unmerged",
+     "review_state": "CHANGES_REQUESTED",
+     "wording": 1.0,
+     "outcome": 0.6,
+     "regular": true,
+     "score": 0.85
+    },
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/74663#discussion_r1421374657",
+     "pr": 74663,
+     "reviewer": "PiotrZSL",
+     "pr_state": "closed-unmerged",
+     "review_state": "CHANGES_REQUESTED",
+     "wording": 1.0,
+     "outcome": 0.6,
+     "regular": true,
+     "score": 0.85
+    },
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/74663#discussion_r1421373267",
+     "pr": 74663,
+     "reviewer": "PiotrZSL",
+     "pr_state": "closed-unmerged",
+     "review_state": "CHANGES_REQUESTED",
+     "wording": 1.0,
+     "outcome": 0.6,
+     "regular": true,
+     "score": 0.85
+    }
+   ]
+  },
+  {
+   "id": "g-47",
+   "title": "Follow RST formatting, 80 columns, and build the docs locally",
+   "group": "Documentation and release notes",
+   "score": 37.9,
+   "tag": "Low",
+   "mechanical": true,
+   "mechanical_penalty_applied": true,
+   "signals": {
+    "refs_scored": 342,
+    "prs": 93,
+    "reviewers": 29,
+    "closed_unmerged_prs": 10,
+    "strong_share": 0.015,
+    "changes_requested_refs": 41,
+    "regular_share": 0.921,
+    "mean_wording": 0.387,
+    "mean_outcome": 0.144,
+    "top_ref_severity": 0.548,
+    "persistence": 0.993,
+    "frequency": 0.898,
+    "repeat_prs_3plus_comments": 54
+   },
+   "top_refs": [
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/130421#discussion_r2138642168",
+     "pr": 130421,
+     "reviewer": "vbvictor",
+     "pr_state": "closed-unmerged",
+     "review_state": "COMMENTED",
+     "wording": 0.55,
+     "outcome": 1.0,
+     "regular": true,
+     "score": 0.756
+    },
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/198237#discussion_r3386527882",
+     "pr": 198237,
+     "reviewer": "vbvictor",
+     "pr_state": "merged",
+     "review_state": "COMMENTED",
+     "wording": 1.0,
+     "outcome": 0.2,
+     "regular": true,
+     "score": 0.625
+    },
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/173484#discussion_r2646640929",
+     "pr": 173484,
+     "reviewer": "zeyi2",
+     "pr_state": "merged",
+     "review_state": "CHANGES_REQUESTED",
+     "wording": 1.0,
+     "outcome": 0.0,
+     "regular": true,
+     "score": 0.625
+    }
+   ]
+  },
+  {
+   "id": "g-45",
+   "title": "Keep the first sentence identical across docs, release notes and header comment",
+   "group": "Documentation and release notes",
+   "score": 37.3,
+   "tag": "Low",
+   "mechanical": true,
+   "mechanical_penalty_applied": true,
+   "signals": {
+    "refs_scored": 166,
+    "prs": 65,
+    "reviewers": 16,
+    "closed_unmerged_prs": 9,
+    "strong_share": 0.006,
+    "changes_requested_refs": 23,
+    "regular_share": 0.976,
+    "mean_wording": 0.424,
+    "mean_outcome": 0.128,
+    "top_ref_severity": 0.558,
+    "persistence": 0.949,
+    "frequency": 0.669,
+    "repeat_prs_3plus_comments": 24
+   },
+   "top_refs": [
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/118120#discussion_r2140925087",
+     "pr": 118120,
+     "reviewer": "vbvictor",
+     "pr_state": "closed-unmerged",
+     "review_state": "CHANGES_REQUESTED",
+     "wording": 0.55,
+     "outcome": 0.6,
+     "regular": true,
+     "score": 0.681
+    },
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/102299#discussion_r1706838414",
+     "pr": 102299,
+     "reviewer": "PiotrZSL",
+     "pr_state": "merged",
+     "review_state": "CHANGES_REQUESTED",
+     "wording": 1.0,
+     "outcome": 0.0,
+     "regular": true,
+     "score": 0.625
+    },
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/118120#discussion_r2140961366",
+     "pr": 118120,
+     "reviewer": "EugeneZelenko",
+     "pr_state": "closed-unmerged",
+     "review_state": "COMMENTED",
+     "wording": 0.55,
+     "outcome": 0.6,
+     "regular": true,
+     "score": 0.606
+    }
+   ]
+  },
+  {
+   "id": "g-36",
+   "title": "Write short, lowercase diagnostics without trailing period, consistent with sibling checks",
+   "group": "Diagnostics",
+   "score": 37.1,
+   "tag": "Low",
+   "mechanical": true,
+   "mechanical_penalty_applied": true,
+   "signals": {
+    "refs_scored": 152,
+    "prs": 56,
+    "reviewers": 22,
+    "closed_unmerged_prs": 3,
+    "strong_share": 0.033,
+    "changes_requested_refs": 24,
+    "regular_share": 0.908,
+    "mean_wording": 0.389,
+    "mean_outcome": 0.112,
+    "top_ref_severity": 0.554,
+    "persistence": 0.953,
+    "frequency": 0.637,
+    "repeat_prs_3plus_comments": 24
+   },
+   "top_refs": [
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/142324#discussion_r2120889092",
+     "pr": 142324,
+     "reviewer": "vbvictor",
+     "pr_state": "closed-unmerged",
+     "review_state": "COMMENTED",
+     "wording": 1.0,
+     "outcome": 0.6,
+     "regular": true,
+     "score": 0.775
+    },
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/90830#pullrequestreview-2035200868",
+     "pr": 90830,
+     "reviewer": "PiotrZSL",
+     "pr_state": "merged",
+     "review_state": "CHANGES_REQUESTED",
+     "wording": 1.0,
+     "outcome": 0.0,
+     "regular": true,
+     "score": 0.625
+    },
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/70621#discussion_r1709571369",
+     "pr": 70621,
+     "reviewer": "daltairwalter",
+     "pr_state": "open",
+     "review_state": "COMMENTED",
+     "wording": 1.0,
+     "outcome": 0.4,
+     "regular": false,
+     "score": 0.625
+    }
+   ]
+  },
+  {
+   "id": "g-52",
+   "title": "Run clang-format; keep comments, includes and formatting clean",
+   "group": "Code style and LLVM conventions",
+   "score": 36.9,
+   "tag": "Low",
+   "mechanical": true,
+   "mechanical_penalty_applied": true,
+   "signals": {
+    "refs_scored": 158,
+    "prs": 54,
+    "reviewers": 22,
+    "closed_unmerged_prs": 6,
+    "strong_share": 0.025,
+    "changes_requested_refs": 27,
+    "regular_share": 0.937,
+    "mean_wording": 0.364,
+    "mean_outcome": 0.16,
+    "top_ref_severity": 0.55,
+    "persistence": 0.955,
+    "frequency": 0.651,
+    "repeat_prs_3plus_comments": 27
+   },
+   "top_refs": [
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/180868#discussion_r2793467139",
+     "pr": 180868,
+     "reviewer": "zwuis",
+     "pr_state": "closed-unmerged",
+     "review_state": "COMMENTED",
+     "wording": 1.0,
+     "outcome": 0.6,
+     "regular": true,
+     "score": 0.775
+    },
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/146553#discussion_r2213903866",
+     "pr": 146553,
+     "reviewer": "vbvictor",
+     "pr_state": "closed-unmerged",
+     "review_state": "COMMENTED",
+     "wording": 1.0,
+     "outcome": 0.6,
+     "regular": true,
+     "score": 0.775
+    },
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/130421#pullrequestreview-2885617451",
+     "pr": 130421,
+     "reviewer": "vbvictor",
+     "pr_state": "closed-unmerged",
+     "review_state": "COMMENTED",
+     "wording": 0.4,
+     "outcome": 1.0,
+     "regular": true,
+     "score": 0.7
+    }
+   ]
+  },
+  {
+   "id": "g-50",
+   "title": "Follow LLVM rules for auto, const and braces",
+   "group": "Code style and LLVM conventions",
+   "score": 36.7,
+   "tag": "Low",
+   "mechanical": true,
+   "mechanical_penalty_applied": true,
+   "signals": {
+    "refs_scored": 237,
+    "prs": 44,
+    "reviewers": 23,
+    "closed_unmerged_prs": 2,
+    "strong_share": 0.025,
+    "changes_requested_refs": 57,
+    "regular_share": 0.941,
+    "mean_wording": 0.366,
+    "mean_outcome": 0.139,
+    "top_ref_severity": 0.54,
+    "persistence": 0.934,
+    "frequency": 0.794,
+    "repeat_prs_3plus_comments": 24
+   },
+   "top_refs": [
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/146553#issuecomment-3064089259",
+     "pr": 146553,
+     "reviewer": "5chmidti",
+     "pr_state": "closed-unmerged",
+     "review_state": "COMMENTED",
+     "wording": 1.0,
+     "outcome": 1.0,
+     "regular": true,
+     "score": 0.925
+    },
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/67467#discussion_r2176651901",
+     "pr": 67467,
+     "reviewer": "vbvictor",
+     "pr_state": "open",
+     "review_state": "COMMENTED",
+     "wording": 1.0,
+     "outcome": 0.4,
+     "regular": true,
+     "score": 0.7
+    },
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/160150#discussion_r2369576050",
+     "pr": 160150,
+     "reviewer": "localspook",
+     "pr_state": "open",
+     "review_state": "COMMENTED",
+     "wording": 1.0,
+     "outcome": 0.4,
+     "regular": true,
+     "score": 0.7
+    }
+   ]
+  },
+  {
+   "id": "g-53",
+   "title": "Use LLVM naming conventions and meaningful comments",
+   "group": "Code style and LLVM conventions",
+   "score": 36.7,
+   "tag": "Low",
+   "mechanical": true,
+   "mechanical_penalty_applied": true,
+   "signals": {
+    "refs_scored": 165,
+    "prs": 33,
+    "reviewers": 14,
+    "closed_unmerged_prs": 5,
+    "strong_share": 0.024,
+    "changes_requested_refs": 11,
+    "regular_share": 0.964,
+    "mean_wording": 0.35,
+    "mean_outcome": 0.198,
+    "top_ref_severity": 0.559,
+    "persistence": 0.869,
+    "frequency": 0.667,
+    "repeat_prs_3plus_comments": 20
+   },
+   "top_refs": [
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/70621#discussion_r1376434918",
+     "pr": 70621,
+     "reviewer": "PiotrZSL",
+     "pr_state": "open",
+     "review_state": "COMMENTED",
+     "wording": 1.0,
+     "outcome": 0.4,
+     "regular": true,
+     "score": 0.7
+    },
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/157213#discussion_r2346201120",
+     "pr": 157213,
+     "reviewer": "vbvictor",
+     "pr_state": "open",
+     "review_state": "COMMENTED",
+     "wording": 1.0,
+     "outcome": 0.4,
+     "regular": true,
+     "score": 0.7
+    },
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/142324#discussion_r2160860314",
+     "pr": 142324,
+     "reviewer": "vbvictor",
+     "pr_state": "closed-unmerged",
+     "review_state": "APPROVED",
+     "wording": 0.55,
+     "outcome": 0.6,
+     "regular": true,
+     "score": 0.619
+    }
+   ]
+  },
+  {
+   "id": "g-54",
+   "title": "Use LLVM ADT and APIs; assert and dyn_cast for invariants, avoid dead null checks",
+   "group": "Code style and LLVM conventions",
+   "score": 36.6,
+   "tag": "Low",
+   "mechanical": true,
+   "mechanical_penalty_applied": true,
+   "signals": {
+    "refs_scored": 159,
+    "prs": 37,
+    "reviewers": 24,
+    "closed_unmerged_prs": 4,
+    "strong_share": 0.069,
+    "changes_requested_refs": 44,
+    "regular_share": 0.843,
+    "mean_wording": 0.366,
+    "mean_outcome": 0.136,
+    "top_ref_severity": 0.551,
+    "persistence": 0.907,
+    "frequency": 0.654,
+    "repeat_prs_3plus_comments": 20
+   },
+   "top_refs": [
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/130421#discussion_r2025640436",
+     "pr": 130421,
+     "reviewer": "vbvictor",
+     "pr_state": "closed-unmerged",
+     "review_state": "COMMENTED",
+     "wording": 0.55,
+     "outcome": 1.0,
+     "regular": true,
+     "score": 0.756
+    },
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/91124#discussion_r1590347591",
+     "pr": 91124,
+     "reviewer": "PiotrZSL",
+     "pr_state": "open",
+     "review_state": "COMMENTED",
+     "wording": 1.0,
+     "outcome": 0.4,
+     "regular": true,
+     "score": 0.7
+    },
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/99713#discussion_r1685272540",
+     "pr": 99713,
+     "reviewer": "njames93",
+     "pr_state": "open",
+     "review_state": "CHANGES_REQUESTED",
+     "wording": 1.0,
+     "outcome": 0.4,
+     "regular": false,
+     "score": 0.7
+    }
+   ]
+  },
+  {
+   "id": "g-57",
+   "title": "Rebase cleanly and get CI green before requesting review",
+   "group": "Process and PR hygiene",
+   "score": 36.0,
+   "tag": "Low",
+   "mechanical": true,
+   "mechanical_penalty_applied": true,
+   "signals": {
+    "refs_scored": 136,
+    "prs": 49,
+    "reviewers": 35,
+    "closed_unmerged_prs": 6,
+    "strong_share": 0.059,
+    "changes_requested_refs": 2,
+    "regular_share": 0.581,
+    "mean_wording": 0.443,
+    "mean_outcome": 0.138,
+    "top_ref_severity": 0.536,
+    "persistence": 0.937,
+    "frequency": 0.596,
+    "repeat_prs_3plus_comments": 19
+   },
+   "top_refs": [
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/67467#discussion_r1446474565",
+     "pr": 67467,
+     "reviewer": "PiotrZSL",
+     "pr_state": "open",
+     "review_state": "CHANGES_REQUESTED",
+     "wording": 1.0,
+     "outcome": 0.4,
+     "regular": true,
+     "score": 0.775
+    },
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/130421#issuecomment-2981467209",
+     "pr": 130421,
+     "reviewer": "vbvictor",
+     "pr_state": "closed-unmerged",
+     "review_state": "COMMENTED",
+     "wording": 0.55,
+     "outcome": 1.0,
+     "regular": true,
+     "score": 0.756
+    },
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/84166#pullrequestreview-2749073604",
+     "pr": 84166,
+     "reviewer": "Discookie",
+     "pr_state": "open",
+     "review_state": "COMMENTED",
+     "wording": 1.0,
+     "outcome": 0.4,
+     "regular": false,
+     "score": 0.625
+    }
+   ]
+  },
+  {
+   "id": "g-51",
+   "title": "Keep code simple and clean: static helpers, anonymous namespaces, no dead code",
+   "group": "Code style and LLVM conventions",
+   "score": 35.3,
+   "tag": "Low",
+   "mechanical": true,
+   "mechanical_penalty_applied": true,
+   "signals": {
+    "refs_scored": 249,
+    "prs": 52,
+    "reviewers": 21,
+    "closed_unmerged_prs": 1,
+    "strong_share": 0.02,
+    "changes_requested_refs": 39,
+    "regular_share": 0.863,
+    "mean_wording": 0.347,
+    "mean_outcome": 0.175,
+    "top_ref_severity": 0.507,
+    "persistence": 0.95,
+    "frequency": 0.81,
+    "repeat_prs_3plus_comments": 26
+   },
+   "top_refs": [
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/146553#discussion_r2178059479",
+     "pr": 146553,
+     "reviewer": "5chmidti",
+     "pr_state": "closed-unmerged",
+     "review_state": "COMMENTED",
+     "wording": 0.55,
+     "outcome": 1.0,
+     "regular": true,
+     "score": 0.756
+    },
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/146553#issuecomment-3024666211",
+     "pr": 146553,
+     "reviewer": "5chmidti",
+     "pr_state": "closed-unmerged",
+     "review_state": "COMMENTED",
+     "wording": 0.3,
+     "outcome": 1.0,
+     "regular": true,
+     "score": 0.663
+    },
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/89925#discussion_r1701835356",
+     "pr": 89925,
+     "reviewer": "whisperity",
+     "pr_state": "merged",
+     "review_state": "CHANGES_REQUESTED",
+     "wording": 1.0,
+     "outcome": 0.0,
+     "regular": true,
+     "score": 0.625
+    }
+   ]
+  },
+  {
+   "id": "g-33",
+   "title": "Name options clearly with unambiguous boolean semantics",
+   "group": "Options and configuration",
+   "score": 33.8,
+   "tag": "Low",
+   "mechanical": true,
+   "mechanical_penalty_applied": true,
+   "signals": {
+    "refs_scored": 60,
+    "prs": 13,
+    "reviewers": 11,
+    "closed_unmerged_prs": 0,
+    "strong_share": 0.067,
+    "changes_requested_refs": 12,
+    "regular_share": 0.833,
+    "mean_wording": 0.421,
+    "mean_outcome": 0.2,
+    "top_ref_severity": 0.559,
+    "persistence": 0.667,
+    "frequency": 0.33,
+    "repeat_prs_3plus_comments": 11
+   },
+   "top_refs": [
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/139525#discussion_r2351494106",
+     "pr": 139525,
+     "reviewer": "segoon",
+     "pr_state": "open",
+     "review_state": "COMMENTED",
+     "wording": 1.0,
+     "outcome": 0.4,
+     "regular": false,
+     "score": 0.625
+    },
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/76101#discussion_r1434339017",
+     "pr": 76101,
+     "reviewer": "PiotrZSL",
+     "pr_state": "merged",
+     "review_state": "CHANGES_REQUESTED",
+     "wording": 1.0,
+     "outcome": 0.0,
+     "regular": true,
+     "score": 0.625
+    },
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/147809#discussion_r2195869312",
+     "pr": 147809,
+     "reviewer": "vbvictor",
+     "pr_state": "open",
+     "review_state": "CHANGES_REQUESTED",
+     "wording": 0.55,
+     "outcome": 0.4,
+     "regular": true,
+     "score": 0.606
+    }
+   ]
+  },
+  {
+   "id": "g-35",
+   "title": "Document every option with default, type and :option: roles",
+   "group": "Options and configuration",
+   "score": 33.8,
+   "tag": "Low",
+   "mechanical": true,
+   "mechanical_penalty_applied": true,
+   "signals": {
+    "refs_scored": 120,
+    "prs": 20,
+    "reviewers": 13,
+    "closed_unmerged_prs": 2,
+    "strong_share": 0.008,
+    "changes_requested_refs": 6,
+    "regular_share": 0.883,
+    "mean_wording": 0.356,
+    "mean_outcome": 0.182,
+    "top_ref_severity": 0.524,
+    "persistence": 0.778,
+    "frequency": 0.551,
+    "repeat_prs_3plus_comments": 16
+   },
+   "top_refs": [
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/146553#discussion_r2178055553",
+     "pr": 146553,
+     "reviewer": "denzor200",
+     "pr_state": "closed-unmerged",
+     "review_state": "COMMENTED",
+     "wording": 1.0,
+     "outcome": 0.6,
+     "regular": true,
+     "score": 0.775
+    },
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/146553#discussion_r2178064113",
+     "pr": 146553,
+     "reviewer": "denzor200",
+     "pr_state": "closed-unmerged",
+     "review_state": "COMMENTED",
+     "wording": 0.55,
+     "outcome": 0.6,
+     "regular": true,
+     "score": 0.606
+    },
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/130421#discussion_r2119176158",
+     "pr": 130421,
+     "reviewer": "vbvictor",
+     "pr_state": "closed-unmerged",
+     "review_state": "COMMENTED",
+     "wording": 0.55,
+     "outcome": 0.6,
+     "regular": true,
+     "score": 0.606
+    }
+   ]
+  },
+  {
+   "id": "g-56",
+   "title": "Write an accurate PR title, description and commit metadata; set a public commit email",
+   "group": "Process and PR hygiene",
+   "score": 33.0,
+   "tag": "Low",
+   "mechanical": true,
+   "mechanical_penalty_applied": true,
+   "signals": {
+    "refs_scored": 39,
+    "prs": 18,
+    "reviewers": 18,
+    "closed_unmerged_prs": 3,
+    "strong_share": 0.051,
+    "changes_requested_refs": 0,
+    "regular_share": 0.564,
+    "mean_wording": 0.427,
+    "mean_outcome": 0.162,
+    "top_ref_severity": 0.55,
+    "persistence": 0.662,
+    "frequency": 0.229,
+    "repeat_prs_3plus_comments": 5
+   },
+   "top_refs": [
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/157213#pullrequestreview-3191262775",
+     "pr": 157213,
+     "reviewer": "zwuis",
+     "pr_state": "open",
+     "review_state": "COMMENTED",
+     "wording": 0.55,
+     "outcome": 0.7,
+     "regular": true,
+     "score": 0.644
+    },
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/161023#issuecomment-3342061871",
+     "pr": 161023,
+     "reviewer": "vbvictor",
+     "pr_state": "open",
+     "review_state": "COMMENTED",
+     "wording": 0.55,
+     "outcome": 0.7,
+     "regular": true,
+     "score": 0.644
+    },
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/118120#issuecomment-3137296867",
+     "pr": 118120,
+     "reviewer": "localspook",
+     "pr_state": "closed-unmerged",
+     "review_state": "COMMENTED",
+     "wording": 0.55,
+     "outcome": 0.6,
+     "regular": true,
+     "score": 0.606
+    }
+   ]
+  },
+  {
+   "id": "g-44",
+   "title": "Ship tests and docs with the check",
+   "group": "Tests",
+   "score": 31.7,
+   "tag": "Low",
+   "mechanical": false,
+   "mechanical_penalty_applied": false,
+   "signals": {
+    "refs_scored": 3,
+    "prs": 1,
+    "reviewers": 2,
+    "closed_unmerged_prs": 0,
+    "strong_share": 0.0,
+    "changes_requested_refs": 2,
+    "regular_share": 1,
+    "mean_wording": 0.383,
+    "mean_outcome": 0.0,
+    "top_ref_severity": 0.369,
+    "persistence": 0.14,
+    "frequency": 0.02,
+    "repeat_prs_3plus_comments": 1
+   },
+   "top_refs": [
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/85572#pullrequestreview-1956565036",
+     "pr": 85572,
+     "reviewer": "5chmidti",
+     "pr_state": "merged",
+     "review_state": "CHANGES_REQUESTED",
+     "wording": 0.55,
+     "outcome": 0.0,
+     "regular": true,
+     "score": 0.456
+    },
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/85572#pullrequestreview-1941562131",
+     "pr": 85572,
+     "reviewer": "PiotrZSL",
+     "pr_state": "merged",
+     "review_state": "CHANGES_REQUESTED",
+     "wording": 0.3,
+     "outcome": 0.0,
+     "regular": true,
+     "score": 0.363
+    },
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/85572#pullrequestreview-1941564040",
+     "pr": 85572,
+     "reviewer": "PiotrZSL",
+     "pr_state": "merged",
+     "review_state": "COMMENTED",
+     "wording": 0.3,
+     "outcome": 0.0,
+     "regular": true,
+     "score": 0.288
+    }
+   ]
+  },
+  {
+   "id": "g-59",
+   "title": "Understand review etiquette: expect rounds, wait for approvals and watch buildbots after landing",
+   "group": "Process and PR hygiene",
+   "score": 31.4,
+   "tag": "Low",
+   "mechanical": true,
+   "mechanical_penalty_applied": true,
+   "signals": {
+    "refs_scored": 95,
+    "prs": 30,
+    "reviewers": 23,
+    "closed_unmerged_prs": 3,
+    "strong_share": 0.021,
+    "changes_requested_refs": 7,
+    "regular_share": 0.632,
+    "mean_wording": 0.364,
+    "mean_outcome": 0.125,
+    "top_ref_severity": 0.47,
+    "persistence": 0.828,
+    "frequency": 0.469,
+    "repeat_prs_3plus_comments": 11
+   },
+   "top_refs": [
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/229998#issuecomment-6053644629",
+     "pr": 229998,
+     "reviewer": "llvmorg-github-actions[bot]",
+     "pr_state": "closed-unmerged",
+     "review_state": "COMMENTED",
+     "wording": 0.55,
+     "outcome": 1.0,
+     "regular": false,
+     "score": 0.681
+    },
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/109403#issuecomment-2363524144",
+     "pr": 109403,
+     "reviewer": "5chmidti",
+     "pr_state": "closed-unmerged",
+     "review_state": "COMMENTED",
+     "wording": 0.55,
+     "outcome": 0.6,
+     "regular": true,
+     "score": 0.606
+    },
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/171058#issuecomment-3642094368",
+     "pr": 171058,
+     "reviewer": "vbvictor",
+     "pr_state": "merged",
+     "review_state": "COMMENTED",
+     "wording": 1.0,
+     "outcome": 0.0,
+     "regular": true,
+     "score": 0.55
+    }
+   ]
+  },
+  {
+   "id": "g-43",
+   "title": "Reuse shared test headers; keep stubs minimal and free of debug leftovers",
+   "group": "Tests",
+   "score": 31.0,
+   "tag": "Low",
+   "mechanical": true,
+   "mechanical_penalty_applied": true,
+   "signals": {
+    "refs_scored": 21,
+    "prs": 9,
+    "reviewers": 14,
+    "closed_unmerged_prs": 0,
+    "strong_share": 0.143,
+    "changes_requested_refs": 5,
+    "regular_share": 0.524,
+    "mean_wording": 0.462,
+    "mean_outcome": 0.143,
+    "top_ref_severity": 0.538,
+    "persistence": 0.534,
+    "frequency": 0.131,
+    "repeat_prs_3plus_comments": 4
+   },
+   "top_refs": [
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/127430#discussion_r2148570274",
+     "pr": 127430,
+     "reviewer": "vbvictor",
+     "pr_state": "merged",
+     "review_state": "APPROVED",
+     "wording": 1.0,
+     "outcome": 0.0,
+     "regular": true,
+     "score": 0.563
+    },
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/86448#discussion_r1608919530",
+     "pr": 86448,
+     "reviewer": "PiotrZSL",
+     "pr_state": "open",
+     "review_state": "COMMENTED",
+     "wording": 0.3,
+     "outcome": 0.7,
+     "regular": true,
+     "score": 0.55
+    },
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/110471#issuecomment-2384046588",
+     "pr": 110471,
+     "reviewer": "whisperity",
+     "pr_state": "merged",
+     "review_state": "COMMENTED",
+     "wording": 1.0,
+     "outcome": 0.0,
+     "regular": true,
+     "score": 0.55
+    }
+   ]
+  },
+  {
+   "id": "g-23",
+   "title": "Handle include insertion correctly",
+   "group": "Fix-its",
+   "score": 30.9,
+   "tag": "Low",
+   "mechanical": true,
+   "mechanical_penalty_applied": true,
+   "signals": {
+    "refs_scored": 7,
+    "prs": 2,
+    "reviewers": 3,
+    "closed_unmerged_prs": 1,
+    "strong_share": 0.0,
+    "changes_requested_refs": 3,
+    "regular_share": 0.857,
+    "mean_wording": 0.479,
+    "mean_outcome": 0.171,
+    "top_ref_severity": 0.606,
+    "persistence": 0.191,
+    "frequency": 0.046,
+    "repeat_prs_3plus_comments": 1
+   },
+   "top_refs": [
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/74663#discussion_r1421365786",
+     "pr": 74663,
+     "reviewer": "PiotrZSL",
+     "pr_state": "closed-unmerged",
+     "review_state": "CHANGES_REQUESTED",
+     "wording": 0.55,
+     "outcome": 0.6,
+     "regular": true,
+     "score": 0.681
+    },
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/74663#discussion_r1421369951",
+     "pr": 74663,
+     "reviewer": "PiotrZSL",
+     "pr_state": "closed-unmerged",
+     "review_state": "CHANGES_REQUESTED",
+     "wording": 0.55,
+     "outcome": 0.6,
+     "regular": true,
+     "score": 0.681
+    },
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/77816#discussion_r1451677297",
+     "pr": 77816,
+     "reviewer": "PiotrZSL",
+     "pr_state": "merged",
+     "review_state": "CHANGES_REQUESTED",
+     "wording": 0.55,
+     "outcome": 0.0,
+     "regular": true,
+     "score": 0.456
+    }
+   ]
+  },
+  {
+   "id": "g-07",
+   "title": "Follow the policy for new llvm-* checks",
+   "group": "Scope and need for the check",
+   "score": 30.7,
+   "tag": "Low",
+   "mechanical": false,
+   "mechanical_penalty_applied": false,
+   "signals": {
+    "refs_scored": 5,
+    "prs": 1,
+    "reviewers": 2,
+    "closed_unmerged_prs": 0,
+    "strong_share": 0.0,
+    "changes_requested_refs": 0,
+    "regular_share": 0.4,
+    "mean_wording": 0.45,
+    "mean_outcome": 0.0,
+    "top_ref_severity": 0.356,
+    "persistence": 0.14,
+    "frequency": 0.033,
+    "repeat_prs_3plus_comments": 1
+   },
+   "top_refs": [
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/177892#issuecomment-3808469718",
+     "pr": 177892,
+     "reviewer": "EugeneZelenko",
+     "pr_state": "merged",
+     "review_state": "COMMENTED",
+     "wording": 0.55,
+     "outcome": 0.0,
+     "regular": true,
+     "score": 0.381
+    },
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/177892#issuecomment-3812260832",
+     "pr": 177892,
+     "reviewer": "EugeneZelenko",
+     "pr_state": "merged",
+     "review_state": "COMMENTED",
+     "wording": 0.55,
+     "outcome": 0.0,
+     "regular": true,
+     "score": 0.381
+    },
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/177892#issuecomment-3812227355",
+     "pr": 177892,
+     "reviewer": "kuhar",
+     "pr_state": "merged",
+     "review_state": "COMMENTED",
+     "wording": 0.55,
+     "outcome": 0.0,
+     "regular": false,
+     "score": 0.306
+    }
+   ]
+  },
+  {
+   "id": "g-48",
+   "title": "Add the check to list.rst correctly (fix-it marker, alphabetical)",
+   "group": "Documentation and release notes",
+   "score": 30.7,
+   "tag": "Low",
+   "mechanical": true,
+   "mechanical_penalty_applied": true,
+   "signals": {
+    "refs_scored": 12,
+    "prs": 7,
+    "reviewers": 9,
+    "closed_unmerged_prs": 0,
+    "strong_share": 0.0,
+    "changes_requested_refs": 2,
+    "regular_share": 0.833,
+    "mean_wording": 0.392,
+    "mean_outcome": 0.167,
+    "top_ref_severity": 0.556,
+    "persistence": 0.418,
+    "frequency": 0.077,
+    "repeat_prs_3plus_comments": 2
+   },
+   "top_refs": [
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/67467#discussion_r1414160049",
+     "pr": 67467,
+     "reviewer": "PiotrZSL",
+     "pr_state": "open",
+     "review_state": "CHANGES_REQUESTED",
+     "wording": 0.55,
+     "outcome": 0.4,
+     "regular": true,
+     "score": 0.606
+    },
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/160150#discussion_r2433177725",
+     "pr": 160150,
+     "reviewer": "localspook",
+     "pr_state": "open",
+     "review_state": "COMMENTED",
+     "wording": 0.55,
+     "outcome": 0.4,
+     "regular": true,
+     "score": 0.531
+    },
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/160150#discussion_r2434118819",
+     "pr": 160150,
+     "reviewer": "EugeneZelenko",
+     "pr_state": "open",
+     "review_state": "COMMENTED",
+     "wording": 0.55,
+     "outcome": 0.4,
+     "regular": true,
+     "score": 0.531
+    }
+   ]
+  },
+  {
+   "id": "g-42",
+   "title": "Use precise lit CHECK lines and conventions",
+   "group": "Tests",
+   "score": 30.1,
+   "tag": "Low",
+   "mechanical": true,
+   "mechanical_penalty_applied": true,
+   "signals": {
+    "refs_scored": 31,
+    "prs": 15,
+    "reviewers": 11,
+    "closed_unmerged_prs": 1,
+    "strong_share": 0.065,
+    "changes_requested_refs": 1,
+    "regular_share": 0.871,
+    "mean_wording": 0.411,
+    "mean_outcome": 0.068,
+    "top_ref_severity": 0.506,
+    "persistence": 0.581,
+    "frequency": 0.187,
+    "repeat_prs_3plus_comments": 4
+   },
+   "top_refs": [
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/191218#pullrequestreview-4086120343",
+     "pr": 191218,
+     "reviewer": "unterumarmung",
+     "pr_state": "open",
+     "review_state": "COMMENTED",
+     "wording": 1.0,
+     "outcome": 0.3,
+     "regular": true,
+     "score": 0.663
+    },
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/176430#pullrequestreview-3765124166",
+     "pr": 176430,
+     "reviewer": "vbvictor",
+     "pr_state": "merged",
+     "review_state": "APPROVED",
+     "wording": 1.0,
+     "outcome": 0.0,
+     "regular": true,
+     "score": 0.563
+    },
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/168406#discussion_r2535225707",
+     "pr": 168406,
+     "reviewer": "vbvictor",
+     "pr_state": "open",
+     "review_state": "COMMENTED",
+     "wording": 0.55,
+     "outcome": 0.4,
+     "regular": true,
+     "score": 0.531
+    }
+   ]
+  },
+  {
+   "id": "g-60",
+   "title": "Self-review the diff before requesting review",
+   "group": "Process and PR hygiene",
+   "score": 29.1,
+   "tag": "Low",
+   "mechanical": true,
+   "mechanical_penalty_applied": true,
+   "signals": {
+    "refs_scored": 15,
+    "prs": 5,
+    "reviewers": 6,
+    "closed_unmerged_prs": 1,
+    "strong_share": 0.067,
+    "changes_requested_refs": 1,
+    "regular_share": 0.333,
+    "mean_wording": 0.45,
+    "mean_outcome": 0.227,
+    "top_ref_severity": 0.531,
+    "persistence": 0.372,
+    "frequency": 0.095,
+    "repeat_prs_3plus_comments": 3
+   },
+   "top_refs": [
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/190580#issuecomment-4207872070",
+     "pr": 190580,
+     "reviewer": "vbvictor",
+     "pr_state": "open",
+     "review_state": "COMMENTED",
+     "wording": 1.0,
+     "outcome": 0.0,
+     "regular": true,
+     "score": 0.55
+    },
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/167158#issuecomment-3508834023",
+     "pr": 167158,
+     "reviewer": "vbvictor",
+     "pr_state": "open",
+     "review_state": "COMMENTED",
+     "wording": 0.55,
+     "outcome": 0.4,
+     "regular": true,
+     "score": 0.531
+    },
+    {
+     "url": "https://github.com/llvm/llvm-project/pull/66139#discussion_r1324309698",
+     "pr": 66139,
+     "reviewer": "martinboehme",
+     "pr_state": "closed-unmerged",
+     "review_state": "CHANGES_REQUESTED",
+     "wording": 0.3,
+     "outcome": 0.6,
+     "regular": false,
+     "score": 0.513
+    }
+   ]
+  }
+ ]
+}

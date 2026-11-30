@@ -1,0 +1,302 @@
+[
+ {
+  "number": 76153,
+  "title": "[clang-tidy] modernize-use-digit-separator issue #35414",
+  "author": "IvanArkhipov1999",
+  "state": "open",
+  "url": "https://github.com/llvm/llvm-project/pull/76153",
+  "reviews_count": 4,
+  "review_comments_count": 29,
+  "issue_comments_count": 3
+ },
+ {
+  "number": 78022,
+  "title": "[clang-tidy]Add new check readability-avoid-nested-conditional-operator",
+  "author": "HerrCai0907",
+  "state": "merged",
+  "url": "https://github.com/llvm/llvm-project/pull/78022",
+  "reviews_count": 7,
+  "review_comments_count": 16,
+  "issue_comments_count": 1
+ },
+ {
+  "number": 86129,
+  "title": "[clang-tidy] add new check readability-enum-initial-value",
+  "author": "HerrCai0907",
+  "state": "merged",
+  "url": "https://github.com/llvm/llvm-project/pull/86129",
+  "reviews_count": 12,
+  "review_comments_count": 37,
+  "issue_comments_count": 4
+ },
+ {
+  "number": 86448,
+  "title": "[clang-tidy] Added bugprone-exception-rethrow check",
+  "author": "PiotrZSL",
+  "state": "open",
+  "url": "https://github.com/llvm/llvm-project/pull/86448",
+  "reviews_count": 24,
+  "review_comments_count": 52,
+  "issue_comments_count": 4
+ },
+ {
+  "number": 90868,
+  "title": "[clang-tidy] Add 'cert-int09-c' alias for 'readability-enum-initial-value'",
+  "author": "whisperity",
+  "state": "merged",
+  "url": "https://github.com/llvm/llvm-project/pull/90868",
+  "reviews_count": 1,
+  "review_comments_count": 0,
+  "issue_comments_count": 1
+ },
+ {
+  "number": 91124,
+  "title": "[clang-tidy] Add `modernize-use-uniform-initializer` check",
+  "author": "AMS21",
+  "state": "open",
+  "url": "https://github.com/llvm/llvm-project/pull/91124",
+  "reviews_count": 2,
+  "review_comments_count": 23,
+  "issue_comments_count": 6
+ },
+ {
+  "number": 95220,
+  "title": "[clang-tidy] Add check to replace operator[] with at() Enforce SL.con.3",
+  "author": "paulhdk",
+  "state": "merged",
+  "url": "https://github.com/llvm/llvm-project/pull/95220",
+  "reviews_count": 84,
+  "review_comments_count": 141,
+  "issue_comments_count": 53
+ },
+ {
+  "number": 108083,
+  "title": "[clang-tidy] Create bugprone-bitwise-pointer-cast check",
+  "author": "carlosgalvezp",
+  "state": "merged",
+  "url": "https://github.com/llvm/llvm-project/pull/108083",
+  "reviews_count": 10,
+  "review_comments_count": 20,
+  "issue_comments_count": 11
+ },
+ {
+  "number": 110471,
+  "title": "RFC: [clang-tidy] [analyzer] Move nondeterministic pointer usage check to tidy",
+  "author": "vabridgers",
+  "state": "merged",
+  "url": "https://github.com/llvm/llvm-project/pull/110471",
+  "reviews_count": 44,
+  "review_comments_count": 74,
+  "issue_comments_count": 20
+ },
+ {
+  "number": 117529,
+  "title": "[clang-tidy] modernize-make-shared: Add MakeSmartPtrType option",
+  "author": "hjanuschka",
+  "state": "open",
+  "url": "https://github.com/llvm/llvm-project/pull/117529",
+  "reviews_count": 9,
+  "review_comments_count": 26,
+  "issue_comments_count": 5
+ },
+ {
+  "number": 118120,
+  "title": "[clang-tidy] Add modernize-make-direct check",
+  "author": "hjanuschka",
+  "state": "closed-unmerged",
+  "url": "https://github.com/llvm/llvm-project/pull/118120",
+  "reviews_count": 8,
+  "review_comments_count": 18,
+  "issue_comments_count": 12
+ },
+ {
+  "number": 122940,
+  "title": "[clang-tidy][modernize] Replace memmove/memcpy with std::copy",
+  "author": "kidq330",
+  "state": "open",
+  "url": "https://github.com/llvm/llvm-project/pull/122940",
+  "reviews_count": 0,
+  "review_comments_count": 0,
+  "issue_comments_count": 7
+ },
+ {
+  "number": 124319,
+  "title": "[clang-tidy] Replace /* ... */ single-line comments with // ... comments",
+  "author": "4m4n-x-B4w4ne",
+  "state": "open",
+  "url": "https://github.com/llvm/llvm-project/pull/124319",
+  "reviews_count": 67,
+  "review_comments_count": 100,
+  "issue_comments_count": 24
+ },
+ {
+  "number": 127430,
+  "title": "[clang-tidy] Add new check `readability-use-numeric-limits`",
+  "author": "stellar-aria",
+  "state": "merged",
+  "url": "https://github.com/llvm/llvm-project/pull/127430",
+  "reviews_count": 39,
+  "review_comments_count": 48,
+  "issue_comments_count": 18
+ },
+ {
+  "number": 132242,
+  "title": "[clang-tidy] Add check bugprone-misleading-setter-of-reference",
+  "author": "balazske",
+  "state": "merged",
+  "url": "https://github.com/llvm/llvm-project/pull/132242",
+  "reviews_count": 15,
+  "review_comments_count": 25,
+  "issue_comments_count": 7
+ },
+ {
+  "number": 140086,
+  "title": "[clang-tidy] Added check 'misc-override-with-different-visibility'",
+  "author": "balazske",
+  "state": "merged",
+  "url": "https://github.com/llvm/llvm-project/pull/140086",
+  "reviews_count": 35,
+  "review_comments_count": 53,
+  "issue_comments_count": 12
+ },
+ {
+  "number": 145307,
+  "title": "Feature/labmda uaf",
+  "author": "segoon",
+  "state": "closed-unmerged",
+  "url": "https://github.com/llvm/llvm-project/pull/145307",
+  "reviews_count": 1,
+  "review_comments_count": 5,
+  "issue_comments_count": 4
+ },
+ {
+  "number": 154746,
+  "title": "[clang-tidy] New bugprone-derived-method-shadowing-base-method",
+  "author": "t-a-james",
+  "state": "merged",
+  "url": "https://github.com/llvm/llvm-project/pull/154746",
+  "reviews_count": 64,
+  "review_comments_count": 88,
+  "issue_comments_count": 11
+ },
+ {
+  "number": 161574,
+  "title": "[clang-tidy] Add new check: `readability-redundant-typename`",
+  "author": "localspook",
+  "state": "merged",
+  "url": "https://github.com/llvm/llvm-project/pull/161574",
+  "reviews_count": 18,
+  "review_comments_count": 24,
+  "issue_comments_count": 9
+ },
+ {
+  "number": 174288,
+  "title": "[clang-tidy] Add a new check 'performance-string-view-conversions'",
+  "author": "irishrover",
+  "state": "merged",
+  "url": "https://github.com/llvm/llvm-project/pull/174288",
+  "reviews_count": 25,
+  "review_comments_count": 37,
+  "issue_comments_count": 24
+ },
+ {
+  "number": 177722,
+  "title": "[clang-tidy] Add llvm-use-vector-utils",
+  "author": "kuhar",
+  "state": "merged",
+  "url": "https://github.com/llvm/llvm-project/pull/177722",
+  "reviews_count": 16,
+  "review_comments_count": 20,
+  "issue_comments_count": 4
+ },
+ {
+  "number": 181558,
+  "title": "[clang-tidy] Add `readability-redundant-nested-if` check",
+  "author": "unterumarmung",
+  "state": "merged",
+  "url": "https://github.com/llvm/llvm-project/pull/181558",
+  "reviews_count": 12,
+  "review_comments_count": 58,
+  "issue_comments_count": 17
+ },
+ {
+  "number": 182015,
+  "title": "[clang-tidy] Add modernize-use-constexpr check",
+  "author": "hjanuschka",
+  "state": "closed-unmerged",
+  "url": "https://github.com/llvm/llvm-project/pull/182015",
+  "reviews_count": 0,
+  "review_comments_count": 0,
+  "issue_comments_count": 4
+ },
+ {
+  "number": 182023,
+  "title": "[clang-tidy] Add modernize-use-size-type check",
+  "author": "hjanuschka",
+  "state": "open",
+  "url": "https://github.com/llvm/llvm-project/pull/182023",
+  "reviews_count": 2,
+  "review_comments_count": 3,
+  "issue_comments_count": 9
+ },
+ {
+  "number": 182085,
+  "title": "[clang-tidy] Add modernize-pointer-to-span check",
+  "author": "hjanuschka",
+  "state": "open",
+  "url": "https://github.com/llvm/llvm-project/pull/182085",
+  "reviews_count": 3,
+  "review_comments_count": 5,
+  "issue_comments_count": 3
+ },
+ {
+  "number": 191218,
+  "title": "[clang-tidy] Add modernize-use-std-tie check",
+  "author": "lucasvallejoo",
+  "state": "open",
+  "url": "https://github.com/llvm/llvm-project/pull/191218",
+  "reviews_count": 3,
+  "review_comments_count": 12,
+  "issue_comments_count": 6
+ },
+ {
+  "number": 193407,
+  "title": "[clang-tidy][modernize-use-std-erase] Replace iterator erase-remove idiom with std::(erase/erase_if)",
+  "author": "moar55",
+  "state": "open",
+  "url": "https://github.com/llvm/llvm-project/pull/193407",
+  "reviews_count": 11,
+  "review_comments_count": 28,
+  "issue_comments_count": 10
+ },
+ {
+  "number": 195641,
+  "title": "[clang-tidy] Add deprecated-posix-functions check",
+  "author": "zeyi2",
+  "state": "open",
+  "url": "https://github.com/llvm/llvm-project/pull/195641",
+  "reviews_count": 6,
+  "review_comments_count": 9,
+  "issue_comments_count": 1
+ },
+ {
+  "number": 198237,
+  "title": "[clang-tidy] Move part of bugprone-unhandled-code-paths to a new check readability-trivial-switch",
+  "author": "zwuis",
+  "state": "merged",
+  "url": "https://github.com/llvm/llvm-project/pull/198237",
+  "reviews_count": 9,
+  "review_comments_count": 8,
+  "issue_comments_count": 6
+ },
+ {
+  "number": 203474,
+  "title": "[clang-tidy] Add modernize-default-arg-braced-init check",
+  "author": "AntonyCJ30",
+  "state": "closed-unmerged",
+  "url": "https://github.com/llvm/llvm-project/pull/203474",
+  "reviews_count": 6,
+  "review_comments_count": 12,
+  "issue_comments_count": 11
+ }
+]
